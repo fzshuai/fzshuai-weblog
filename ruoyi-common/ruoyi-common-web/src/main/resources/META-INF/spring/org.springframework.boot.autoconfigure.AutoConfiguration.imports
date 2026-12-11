@@ -1,4 +1,4 @@
-org.dromara.common.web.config.CaptchaConfig
-org.dromara.common.web.config.FilterConfig
-org.dromara.common.web.config.I18nConfig
-org.dromara.common.web.config.ResourcesConfig
+top.fzshuai.common.web.config.CaptchaConfig
+top.fzshuai.common.web.config.FilterConfig
+top.fzshuai.common.web.config.I18nConfig
+top.fzshuai.common.web.config.ResourcesConfig

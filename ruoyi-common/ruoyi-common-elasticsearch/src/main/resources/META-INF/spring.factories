@@ -1,2 +1,2 @@
 org.springframework.boot.EnvironmentPostProcessor=\
-  org.dromara.common.elasticsearch.config.ActuatorEnvironmentPostProcessor
+  top.fzshuai.common.elasticsearch.config.ActuatorEnvironmentPostProcessor

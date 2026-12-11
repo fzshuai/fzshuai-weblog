@@ -62,7 +62,7 @@
       "nodeRatio": "0",
       "coordinate": "360,200|360,200",
       "formCustom": "N",
-      "listenerPath": "org.dromara.workflow.demo.DemoPayFailListener",
+      "listenerPath": "top.fzshuai.workflow.demo.DemoPayFailListener",
       "listenerType": "create",
       "permissionFlag": "1761100000000000004"
     },

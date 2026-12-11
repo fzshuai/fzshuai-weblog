@@ -3,7 +3,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <groupId>org.dromara</groupId>
+        <groupId>top.fzshuai</groupId>
         <artifactId>ruoyi-modules</artifactId>
         <version>${revision}</version>
     </parent>
@@ -18,31 +18,31 @@
     <dependencies>
         <!-- 通用工具-->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-core</artifactId>
         </dependency>
 
         <!-- 接口模块 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-doc</artifactId>
         </dependency>
 
         <!-- 数据库服务 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-mybatis</artifactId>
         </dependency>
 
         <!-- web服务 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-web</artifactId>
         </dependency>
 
         <!-- 日志记录 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-log</artifactId>
         </dependency>
 

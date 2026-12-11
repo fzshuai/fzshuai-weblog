@@ -1,6 +1,6 @@
 package ${packageName}.domain;
 
-import org.dromara.common.mybatis.core.domain.BaseEntity;
+import top.fzshuai.common.mybatis.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

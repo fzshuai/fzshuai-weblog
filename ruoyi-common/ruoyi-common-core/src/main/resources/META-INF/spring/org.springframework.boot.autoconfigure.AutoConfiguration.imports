@@ -1,4 +1,4 @@
-org.dromara.common.core.config.ApplicationConfig
-org.dromara.common.core.config.ThreadPoolConfig
-org.dromara.common.core.config.ValidatorConfig
-org.dromara.common.core.utils.SpringUtils
+top.fzshuai.common.core.config.ApplicationConfig
+top.fzshuai.common.core.config.ThreadPoolConfig
+top.fzshuai.common.core.config.ValidatorConfig
+top.fzshuai.common.core.utils.SpringUtils

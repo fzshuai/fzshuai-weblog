@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>ruoyi-vue-plus</artifactId>
-        <groupId>org.dromara</groupId>
+        <groupId>top.fzshuai</groupId>
         <version>${revision}</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -18,7 +18,7 @@
     <dependencies>
         <!-- 核心模块 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-core</artifactId>
         </dependency>
     </dependencies>

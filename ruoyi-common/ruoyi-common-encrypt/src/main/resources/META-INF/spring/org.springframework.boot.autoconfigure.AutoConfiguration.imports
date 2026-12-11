@@ -1,3 +1,3 @@
-org.dromara.common.encrypt.config.EncryptorAutoConfiguration
-org.dromara.common.encrypt.config.ApiDecryptAutoConfiguration
+top.fzshuai.common.encrypt.config.EncryptorAutoConfiguration
+top.fzshuai.common.encrypt.config.ApiDecryptAutoConfiguration
 

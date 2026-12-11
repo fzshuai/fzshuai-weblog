@@ -1,2 +1,2 @@
-org.dromara.common.json.config.JacksonConfig
-org.dromara.common.json.config.JsonEnhancementConfig
+top.fzshuai.common.json.config.JacksonConfig
+top.fzshuai.common.json.config.JsonEnhancementConfig

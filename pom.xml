@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.dromara</groupId>
+    <groupId>top.fzshuai</groupId>
     <artifactId>ruoyi-vue-plus</artifactId>
     <version>${revision}</version>
 
@@ -166,7 +166,7 @@
 
             <!-- common 的依赖配置-->
             <dependency>
-                <groupId>org.dromara</groupId>
+                <groupId>top.fzshuai</groupId>
                 <artifactId>ruoyi-common-bom</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
@@ -263,7 +263,7 @@
             </dependency>
             <!--短信sms4j-->
             <dependency>
-                <groupId>org.dromara.sms4j</groupId>
+                <groupId>top.fzshuai.sms4j</groupId>
                 <artifactId>sms4j-spring-boot-starter</artifactId>
                 <version>${sms4j.version}</version>
             </dependency>
@@ -377,14 +377,14 @@
 
             <!-- mqtt客户端 -->
             <dependency>
-                <groupId>org.dromara.mica-mqtt</groupId>
+                <groupId>top.fzshuai.mica-mqtt</groupId>
                 <artifactId>mica-mqtt-client-spring-boot-starter</artifactId>
                 <version>${mica-mqtt.version}</version>
             </dependency>
 
             <!-- Easy-Es 搜索引擎 -->
             <dependency>
-                <groupId>org.dromara.easy-es</groupId>
+                <groupId>top.fzshuai.easy-es</groupId>
                 <artifactId>easy-es-boot-starter</artifactId>
                 <version>${easy-es.version}</version>
             </dependency>
@@ -419,49 +419,49 @@
 
             <!-- 系统模块 -->
             <dependency>
-                <groupId>org.dromara</groupId>
+                <groupId>top.fzshuai</groupId>
                 <artifactId>ruoyi-system</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- 调度任务模块 -->
             <dependency>
-                <groupId>org.dromara</groupId>
+                <groupId>top.fzshuai</groupId>
                 <artifactId>ruoyi-job</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- AI业务模块 -->
             <dependency>
-                <groupId>org.dromara</groupId>
+                <groupId>top.fzshuai</groupId>
                 <artifactId>ruoyi-ai</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- 代码生成模块 -->
             <dependency>
-                <groupId>org.dromara</groupId>
+                <groupId>top.fzshuai</groupId>
                 <artifactId>ruoyi-gen</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- demo模块 -->
             <dependency>
-                <groupId>org.dromara</groupId>
+                <groupId>top.fzshuai</groupId>
                 <artifactId>ruoyi-demo</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!--  工作流模块  -->
             <dependency>
-                <groupId>org.dromara</groupId>
+                <groupId>top.fzshuai</groupId>
                 <artifactId>ruoyi-workflow</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!--  api模块  -->
             <dependency>
-                <groupId>org.dromara</groupId>
+                <groupId>top.fzshuai</groupId>
                 <artifactId>ruoyi-api</artifactId>
                 <version>${revision}</version>
             </dependency>

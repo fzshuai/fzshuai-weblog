@@ -1,3 +1,3 @@
-org.dromara.common.push.config.MessageAutoConfiguration
-org.dromara.common.push.config.MessageSseConfiguration
-org.dromara.common.push.config.MessageWebSocketConfiguration
+top.fzshuai.common.push.config.MessageAutoConfiguration
+top.fzshuai.common.push.config.MessageSseConfiguration
+top.fzshuai.common.push.config.MessageWebSocketConfiguration

@@ -183,7 +183,7 @@
       "nodeRatio": "0",
       "coordinate": "1410,100|1410,100",
       "formCustom": "N",
-      "nodeConfig": "{\"serviceTask\":{\"type\":\"class\",\"handler\":\"org.dromara.workflow.demo.DemoClassServiceTask\"}}"
+      "nodeConfig": "{\"serviceTask\":{\"type\":\"class\",\"handler\":\"top.fzshuai.workflow.demo.DemoClassServiceTask\"}}"
     },
     {
       "ext": "[]",
@@ -219,7 +219,7 @@
       "nodeRatio": "0",
       "coordinate": "360,260|360,260",
       "formCustom": "N",
-      "nodeConfig": "{\"serviceTask\":{\"type\":\"class\",\"handler\":\"org.dromara.workflow.demo.DemoClassServiceTask\"}}"
+      "nodeConfig": "{\"serviceTask\":{\"type\":\"class\",\"handler\":\"top.fzshuai.workflow.demo.DemoClassServiceTask\"}}"
     },
     {
       "ext": "[]",

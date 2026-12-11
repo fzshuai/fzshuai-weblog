@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>ruoyi-vue-plus</artifactId>
-        <groupId>org.dromara</groupId>
+        <groupId>top.fzshuai</groupId>
         <version>${revision}</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -46,61 +46,61 @@
 <!--        </dependency>-->
 
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-doc</artifactId>
         </dependency>
 
         <!-- 授权认证 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-social</artifactId>
         </dependency>
 
         <!-- 邮件服务 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-mail</artifactId>
         </dependency>
 
         <!-- mcp模块 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-common-mcp</artifactId>
         </dependency>
 
         <!-- api模块 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-api</artifactId>
         </dependency>
 
         <!-- 系统模块 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-system</artifactId>
         </dependency>
 
         <!-- 调度任务模块 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-job</artifactId>
         </dependency>
 
         <!-- AI业务模块 -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-ai</artifactId>
         </dependency>
 
         <!--  demo模块  -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-demo</artifactId>
         </dependency>
 
         <!--  工作流模块  -->
         <dependency>
-            <groupId>org.dromara</groupId>
+            <groupId>top.fzshuai</groupId>
             <artifactId>ruoyi-workflow</artifactId>
         </dependency>
 
@@ -132,7 +132,7 @@
             <dependencies>
                 <!-- 代码生成-->
                 <dependency>
-                    <groupId>org.dromara</groupId>
+                    <groupId>top.fzshuai</groupId>
                     <artifactId>ruoyi-gen</artifactId>
                 </dependency>
             </dependencies>

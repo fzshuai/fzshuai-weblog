@@ -1,6 +1,6 @@
-org.dromara.common.translation.config.TranslationConfig
-org.dromara.common.translation.core.impl.DeptNameTranslationImpl
-org.dromara.common.translation.core.impl.DictTypeTranslationImpl
-org.dromara.common.translation.core.impl.OssUrlTranslationImpl
-org.dromara.common.translation.core.impl.UserNameTranslationImpl
-org.dromara.common.translation.core.impl.NicknameTranslationImpl
+top.fzshuai.common.translation.config.TranslationConfig
+top.fzshuai.common.translation.core.impl.DeptNameTranslationImpl
+top.fzshuai.common.translation.core.impl.DictTypeTranslationImpl
+top.fzshuai.common.translation.core.impl.OssUrlTranslationImpl
+top.fzshuai.common.translation.core.impl.UserNameTranslationImpl
+top.fzshuai.common.translation.core.impl.NicknameTranslationImpl
