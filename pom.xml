@@ -5,16 +5,16 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>top.fzshuai</groupId>
-    <artifactId>ruoyi-vue-plus</artifactId>
+    <artifactId>fzshuai-weblog</artifactId>
     <version>${revision}</version>
 
-    <name>RuoYi-Vue-Plus</name>
-    <url>https://gitee.com/dromara/RuoYi-Vue-Plus</url>
-    <description>Dromara RuoYi-Vue-Plus后台管理系统</description>
+    <name>Fzshuai-Weblog</name>
+    <url>https://gitee.com/fu-zhanshuai/fzshuai-weblog</url>
+    <description>Fzshuai-Weblog 博客系统（基于 RuoYi-Vue-Plus 6.1.0）</description>
 
     <properties>
         <!-- 项目基础配置 -->
-        <revision>6.1.0</revision>
+        <revision>4.0.0</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>21</java.version>
@@ -167,7 +167,7 @@
             <!-- common 的依赖配置-->
             <dependency>
                 <groupId>top.fzshuai</groupId>
-                <artifactId>ruoyi-common-bom</artifactId>
+                <artifactId>fzshuai-common-bom</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
                 <scope>import</scope>
@@ -420,49 +420,49 @@
             <!-- 系统模块 -->
             <dependency>
                 <groupId>top.fzshuai</groupId>
-                <artifactId>ruoyi-system</artifactId>
+                <artifactId>fzshuai-system</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- 调度任务模块 -->
             <dependency>
                 <groupId>top.fzshuai</groupId>
-                <artifactId>ruoyi-job</artifactId>
+                <artifactId>fzshuai-job</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- AI业务模块 -->
             <dependency>
                 <groupId>top.fzshuai</groupId>
-                <artifactId>ruoyi-ai</artifactId>
+                <artifactId>fzshuai-ai</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- 代码生成模块 -->
             <dependency>
                 <groupId>top.fzshuai</groupId>
-                <artifactId>ruoyi-gen</artifactId>
+                <artifactId>fzshuai-generator</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- demo模块 -->
             <dependency>
                 <groupId>top.fzshuai</groupId>
-                <artifactId>ruoyi-demo</artifactId>
+                <artifactId>fzshuai-demo</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!--  工作流模块  -->
             <dependency>
                 <groupId>top.fzshuai</groupId>
-                <artifactId>ruoyi-workflow</artifactId>
+                <artifactId>fzshuai-workflow</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!--  api模块  -->
             <dependency>
                 <groupId>top.fzshuai</groupId>
-                <artifactId>ruoyi-api</artifactId>
+                <artifactId>fzshuai-api</artifactId>
                 <version>${revision}</version>
             </dependency>
 
@@ -471,15 +471,15 @@
 
     <modules>
         <!-- web服务入口 -->
-        <module>ruoyi-admin</module>
+        <module>fzshuai-admin</module>
         <!-- common 通用模块 -->
-        <module>ruoyi-common</module>
+        <module>fzshuai-common</module>
         <!-- 扩展模块 -->
-        <module>ruoyi-extend</module>
+        <module>fzshuai-extend</module>
         <!-- 业务模块 -->
-        <module>ruoyi-modules</module>
+        <module>fzshuai-modules</module>
         <!-- api模块 -->
-        <module>ruoyi-api</module>
+        <module>fzshuai-api</module>
     </modules>
     <packaging>pom</packaging>
 

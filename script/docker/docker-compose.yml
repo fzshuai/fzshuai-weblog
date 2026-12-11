@@ -96,9 +96,9 @@ services:
     privileged: true
     network_mode: "host"
 
-  ruoyi-server1:
-    image: ruoyi/ruoyi-server:6.1.0
-    container_name: ruoyi-server1
+  fzshuai-server1:
+    image: ruoyi/fzshuai-server:6.1.0
+    container_name: fzshuai-server1
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -113,9 +113,9 @@ services:
     privileged: true
     network_mode: "host"
 
-  ruoyi-server2:
-    image: ruoyi/ruoyi-server:6.1.0
-    container_name: ruoyi-server2
+  fzshuai-server2:
+    image: ruoyi/fzshuai-server:6.1.0
+    container_name: fzshuai-server2
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -130,9 +130,9 @@ services:
     privileged: true
     network_mode: "host"
 
-  ruoyi-monitor-admin:
-    image: ruoyi/ruoyi-monitor-admin:6.1.0
-    container_name: ruoyi-monitor-admin
+  fzshuai-monitor-admin:
+    image: ruoyi/fzshuai-monitor-admin:6.1.0
+    container_name: fzshuai-monitor-admin
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -142,9 +142,9 @@ services:
     privileged: true
     network_mode: "host"
 
-  ruoyi-snailjob-server:
-    image: ruoyi/ruoyi-snailjob-server:6.1.0
-    container_name: ruoyi-snailjob-server
+  fzshuai-snailjob-server:
+    image: ruoyi/fzshuai-snailjob-server:6.1.0
+    container_name: fzshuai-snailjob-server
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -156,9 +156,9 @@ services:
     privileged: true
     network_mode: "host"
 
-  ruoyi-snailai-server:
-    image: ruoyi/ruoyi-snailai-server:6.1.0
-    container_name: ruoyi-snailai-server
+  fzshuai-snailai-server:
+    image: ruoyi/fzshuai-snailai-server:6.1.0
+    container_name: fzshuai-snailai-server
     environment:
       # 时区上海
       TZ: Asia/Shanghai

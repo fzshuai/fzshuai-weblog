@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>fzshuai-weblog</artifactId>
+        <groupId>top.fzshuai</groupId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>fzshuai-common</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        common 通用模块
+    </description>
+
+    <modules>
+        <module>fzshuai-common-bom</module>
+        <module>fzshuai-common-social</module>
+        <module>fzshuai-common-core</module>
+        <module>fzshuai-common-doc</module>
+        <module>fzshuai-common-excel</module>
+        <module>fzshuai-common-job</module>
+        <module>fzshuai-common-log</module>
+        <module>fzshuai-common-mail</module>
+        <module>fzshuai-common-mybatis</module>
+        <module>fzshuai-common-oss</module>
+        <module>fzshuai-common-redis</module>
+        <module>fzshuai-common-satoken</module>
+        <module>fzshuai-common-security</module>
+        <module>fzshuai-common-sms</module>
+        <module>fzshuai-common-elasticsearch</module>
+        <module>fzshuai-common-web</module>
+        <module>fzshuai-common-translation</module>
+        <module>fzshuai-common-sensitive</module>
+        <module>fzshuai-common-json</module>
+        <module>fzshuai-common-encrypt</module>
+        <module>fzshuai-common-push</module>
+        <module>fzshuai-common-liteflow</module>
+        <module>fzshuai-common-mqtt</module>
+        <module>fzshuai-common-ai</module>
+        <module>fzshuai-common-mcp</module>
+    </modules>
+
+</project>
