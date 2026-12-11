@@ -1,16 +1,14 @@
-version: '3'
-
 services:
   mysql:
-    image: mysql:8.0.36
+    image: mysql:8.4.9
     container_name: mysql
     environment:
       # 时区上海
       TZ: Asia/Shanghai
       # root 密码
-      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_ROOT_PASSWORD: root
       # 初始化数据库(后续的初始化sql会在这个库执行)
-      MYSQL_DATABASE: fzshuai_blog
+      MYSQL_DATABASE: ry-vue
     ports:
       - "3306:3306"
     volumes:
@@ -18,28 +16,16 @@ services:
       - /docker/mysql/data/:/var/lib/mysql/
       # 配置挂载
       - /docker/mysql/conf/:/etc/mysql/conf.d/
-      # 日志文件
-      - /docker/mysql/log:/var/log/
-      # 让容器的时钟与宿主机时钟同步，避免时区的问题，ro是read only的意思，就是只读
-      - /etc/localtime:/etc/localtime:ro
     command:
-      # 将mysql8.0默认密码策略 修改为 原先 策略 (mysql8.0对其默认策略做了更改 会导致密码无法匹配)
-      --default-authentication-plugin=mysql_native_password
       --character-set-server=utf8mb4
       --collation-server=utf8mb4_general_ci
       --explicit_defaults_for_timestamp=true
       --lower_case_table_names=1
-      --default-time-zone='Asia/Shanghai'
-    deploy:
-      resources:
-        limits:
-          cpus: '1.00'
-          memory: 512M
     privileged: true
     network_mode: "host"
 
   nginx-web:
-    image: nginx:1.25.4
+    image: nginx:1.31.1
     container_name: nginx-web
     environment:
       # 时区上海
@@ -56,13 +42,11 @@ services:
       - /docker/nginx/html:/usr/share/nginx/html
       # 日志目录
       - /docker/nginx/log:/var/log/nginx
-      # 让容器的时钟与宿主机时钟同步
-      - /etc/localtime:/etc/localtime:ro
     privileged: true
     network_mode: "host"
 
   redis:
-    image: redis:7.2.4
+    image: redis:8.6.3
     container_name: redis
     ports:
       - "6379:6379"
@@ -74,14 +58,13 @@ services:
       - /docker/redis/conf:/redis/config:rw
       # 数据文件
       - /docker/redis/data/:/redis/data/:rw
-      # 让容器的时钟与宿主机时钟同步
-      - /etc/localtime:/etc/localtime:ro
     command: "redis-server /redis/config/redis.conf"
     privileged: true
     network_mode: "host"
 
   minio:
-    image: minio/minio:RELEASE.2023-03-24T21-41-23Z
+    # pgsty 开源社区 fork 重新维护的最新版 minio
+    image: pgsty/minio:RELEASE.2026-04-17T00-00-00Z
     container_name: minio
     ports:
       # api 端口
@@ -92,9 +75,12 @@ services:
       # 时区上海
       TZ: Asia/Shanghai
       # 管理后台用户名
-      MINIO_ROOT_USER: adminminio
+      MINIO_ROOT_USER: ruoyi
       # 管理后台密码，最小8个字符
-      MINIO_ROOT_PASSWORD: adminminio
+      MINIO_ROOT_PASSWORD: ruoyi123
+      # https需要指定域名
+      #MINIO_SERVER_URL: "https://xxx.com:9000"
+      #MINIO_BROWSER_REDIRECT_URL: "https://xxx.com:9001"
       # 开启压缩 on 开启 off 关闭
       MINIO_COMPRESS: "off"
       # 扩展名 .pdf,.doc 为空 所有类型均压缩
@@ -106,94 +92,85 @@ services:
       - /docker/minio/data:/data
       # 映射配置目录
       - /docker/minio/config:/root/.minio/
-      # 让容器的时钟与宿主机时钟同步
-      - /etc/localtime:/etc/localtime:ro
     command: server --address ':9000' --console-address ':9001' /data  # 指定容器中的目录 /data
     privileged: true
     network_mode: "host"
 
-  rabbitmq:
-    image: rabbitmq:3.12.13-management
-    container_name: rabbitmq
-    ports:
-      - "15672:15672"
-      - "5672:5672"
-    environment:
-      # 时区上海
-      TZ: Asia/Shanghai
-      # 控制台账号密码
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
-    volumes:
-      # 数据文件
-      - /docker/rabbitmq/data:/var/lib/rabbitmq
-      # 挂载日志
-      - /docker/rabbitmq/log:/var/log/rabbitmq
-      # 让容器的时钟与宿主机时钟同步
-      - /etc/localtime:/etc/localtime:ro
-    command: rabbitmq-server
-    privileged: true
-    network_mode: "host"
-
-
-  fzshuai-server1:
-    image: fzshuai/fzshuai-server:3.0.0
-    container_name: fzshuai-server1
+  ruoyi-server1:
+    image: ruoyi/ruoyi-server:6.1.0
+    container_name: ruoyi-server1
     environment:
       # 时区上海
       TZ: Asia/Shanghai
       SERVER_PORT: 8080
+      SNAIL_JOB_PORT: 28080
+      SNAIL_AI_PORT: 38080
     volumes:
       # 配置文件
-      - /docker/server1/logs/:/fzshuai/server/logs/
-      # 让容器的时钟与宿主机时钟同步
-      - /etc/localtime:/etc/localtime:ro
+      - /docker/server1/logs/:/ruoyi/server/logs/
       # skywalking 探针
-#      - /docker/skywalking/agent/:/fzshuai/skywalking/agent
+#      - /docker/skywalking/agent/:/ruoyi/skywalking/agent
     privileged: true
     network_mode: "host"
 
-  fzshuai-server2:
-    image: fzshuai/fzshuai-server:3.0.0
-    container_name: fzshuai-server2
+  ruoyi-server2:
+    image: ruoyi/ruoyi-server:6.1.0
+    container_name: ruoyi-server2
     environment:
       # 时区上海
       TZ: Asia/Shanghai
       SERVER_PORT: 8081
+      SNAIL_JOB_PORT: 28081
+      SNAIL_AI_PORT: 38081
     volumes:
       # 配置文件
-      - /docker/server2/logs/:/fzshuai/server/logs/
-      # 让容器的时钟与宿主机时钟同步
-      - /etc/localtime:/etc/localtime:ro
+      - /docker/server2/logs/:/ruoyi/server/logs/
       # skywalking 探针
-#      - /docker/skywalking/agent/:/fzshuai/skywalking/agent
+#      - /docker/skywalking/agent/:/ruoyi/skywalking/agent
     privileged: true
     network_mode: "host"
 
-  fzshuai-monitor-admin:
-    image: fzshuai/fzshuai-monitor-admin:3.0.0
-    container_name: fzshuai-monitor-admin
+  ruoyi-monitor-admin:
+    image: ruoyi/ruoyi-monitor-admin:6.1.0
+    container_name: ruoyi-monitor-admin
     environment:
       # 时区上海
       TZ: Asia/Shanghai
     volumes:
       # 配置文件
-      - /docker/monitor/logs/:/fzshuai/monitor/logs
-      # 让容器的时钟与宿主机时钟同步
-      - /etc/localtime:/etc/localtime:ro
+      - /docker/monitor/logs/:/ruoyi/monitor/logs
     privileged: true
     network_mode: "host"
 
-  fzshuai-xxl-job-admin:
-    image: fzshuai/fzshuai-xxl-job-admin:3.0.0
-    container_name: fzshuai-xxl-job-admin
+  ruoyi-snailjob-server:
+    image: ruoyi/ruoyi-snailjob-server:6.1.0
+    container_name: ruoyi-snailjob-server
     environment:
       # 时区上海
       TZ: Asia/Shanghai
+    ports:
+      - "8800:8800"
+      - "17888:17888"
     volumes:
-      # 配置文件
-      - /docker/xxljob/logs/:/fzshuai/xxljob/logs
-      # 让容器的时钟与宿主机时钟同步
-      - /etc/localtime:/etc/localtime:ro
+      - /docker/snailjob/logs/:/ruoyi/snailjob/logs
+    privileged: true
+    network_mode: "host"
+
+  ruoyi-snailai-server:
+    image: ruoyi/ruoyi-snailai-server:6.1.0
+    container_name: ruoyi-snailai-server
+    environment:
+      # 时区上海
+      TZ: Asia/Shanghai
+      # Docling 与 PaddleOCR 服务需单独部署；host 网络模式下默认通过宿主机端口访问
+      SNAIL_AI_RAG_DOCLING_ENABLED: ${SNAIL_AI_RAG_DOCLING_ENABLED:-true}
+      SNAIL_AI_RAG_DOCLING_URL: ${SNAIL_AI_RAG_DOCLING_URL:-http://127.0.0.1:5100}
+      SNAIL_AI_RAG_DOCLING_PADDLE_OCR_ENABLED: ${SNAIL_AI_RAG_DOCLING_PADDLE_OCR_ENABLED:-true}
+      SNAIL_AI_RAG_DOCLING_PADDLE_OCR_URL: ${SNAIL_AI_RAG_DOCLING_PADDLE_OCR_URL:-http://127.0.0.1:8866/ocr}
+    ports:
+      - "8900:8900"
+      - "18888:18888"
+    volumes:
+      - /docker/snailai/logs/:/ruoyi/snailai/logs
     privileged: true
     network_mode: "host"
