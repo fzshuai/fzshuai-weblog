@@ -46,7 +46,7 @@ user:
 # Spring配置
 spring:
   application:
-    name: fzshuai-weblog
+    name: Fzshuai-Weblog
   threads:
     # 开启虚拟线程 仅jdk21可用
     virtual:
