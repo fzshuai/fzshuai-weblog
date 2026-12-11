@@ -1,7 +1,7 @@
 package top.fzshuai.workflow.domain.bo;
 
 import lombok.Data;
-import top.fzshuai.warm.flow.core.dto.EventWaitQuery;
+import org.dromara.warm.flow.core.dto.EventWaitQuery;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serial;

@@ -7,8 +7,8 @@ import top.fzshuai.common.core.exception.ServiceException;
 import top.fzshuai.common.core.utils.StringUtils;
 import top.fzshuai.common.mybatis.core.query.QueryBuilder;
 import top.fzshuai.common.satoken.utils.LoginHelper;
-import top.fzshuai.warm.flow.orm.entity.FlowInstance;
-import top.fzshuai.warm.flow.orm.mapper.FlowInstanceMapper;
+import org.dromara.warm.flow.orm.entity.FlowInstance;
+import org.dromara.warm.flow.orm.mapper.FlowInstanceMapper;
 import top.fzshuai.workflow.common.ConditionalOnEnable;
 import top.fzshuai.workflow.domain.context.StartProcessContext;
 

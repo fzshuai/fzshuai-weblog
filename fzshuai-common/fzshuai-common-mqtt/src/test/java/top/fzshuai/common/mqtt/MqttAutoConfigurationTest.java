@@ -3,7 +3,7 @@ package top.fzshuai.common.mqtt;
 import top.fzshuai.common.mqtt.config.MqttAutoConfiguration;
 import top.fzshuai.common.mqtt.listener.MqttClientConnectListener;
 import top.fzshuai.common.mqtt.listener.MqttClientGlobalMessageListener;
-import top.fzshuai.mica.mqtt.core.client.MqttClientCreator;
+import org.dromara.mica.mqtt.core.client.MqttClientCreator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

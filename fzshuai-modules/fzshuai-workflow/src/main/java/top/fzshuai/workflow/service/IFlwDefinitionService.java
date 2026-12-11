@@ -3,7 +3,7 @@ package top.fzshuai.workflow.service;
 import jakarta.servlet.http.HttpServletResponse;
 import top.fzshuai.common.core.domain.PageResult;
 import top.fzshuai.common.mybatis.core.page.PageQuery;
-import top.fzshuai.warm.flow.orm.entity.FlowDefinition;
+import org.dromara.warm.flow.orm.entity.FlowDefinition;
 import top.fzshuai.workflow.domain.vo.FlowDefinitionVo;
 import org.springframework.web.multipart.MultipartFile;
 

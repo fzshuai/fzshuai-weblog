@@ -2,7 +2,7 @@ package top.fzshuai.workflow.mapper;
 
 import com.github.yulichang.base.MPJBaseMapper;
 import top.fzshuai.common.mybatis.core.mapper.BaseMapperPlus;
-import top.fzshuai.warm.flow.orm.entity.FlowUser;
+import org.dromara.warm.flow.orm.entity.FlowUser;
 
 /**
  * 任务信息Mapper接口

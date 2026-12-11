@@ -1,7 +1,7 @@
 package top.fzshuai.demo.esmapper;
 
 import top.fzshuai.demo.domain.Document;
-import top.fzshuai.easyes.core.kernel.BaseEsMapper;
+import org.dromara.easyes.core.kernel.BaseEsMapper;
 
 /**
  * Easy-Es 文档 Mapper。

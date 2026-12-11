@@ -263,7 +263,7 @@
             </dependency>
             <!--短信sms4j-->
             <dependency>
-                <groupId>top.fzshuai.sms4j</groupId>
+                <groupId>org.dromara.sms4j</groupId>
                 <artifactId>sms4j-spring-boot-starter</artifactId>
                 <version>${sms4j.version}</version>
             </dependency>
@@ -377,14 +377,14 @@
 
             <!-- mqtt客户端 -->
             <dependency>
-                <groupId>top.fzshuai.mica-mqtt</groupId>
+                <groupId>org.dromara.mica-mqtt</groupId>
                 <artifactId>mica-mqtt-client-spring-boot-starter</artifactId>
                 <version>${mica-mqtt.version}</version>
             </dependency>
 
             <!-- Easy-Es 搜索引擎 -->
             <dependency>
-                <groupId>top.fzshuai.easy-es</groupId>
+                <groupId>org.dromara.easy-es</groupId>
                 <artifactId>easy-es-boot-starter</artifactId>
                 <version>${easy-es.version}</version>
             </dependency>

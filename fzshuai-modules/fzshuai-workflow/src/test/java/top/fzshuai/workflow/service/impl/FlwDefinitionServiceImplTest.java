@@ -1,7 +1,7 @@
 package top.fzshuai.workflow.service.impl;
 
-import top.fzshuai.warm.flow.core.enums.NodeType;
-import top.fzshuai.warm.flow.orm.entity.FlowNode;
+import org.dromara.warm.flow.core.enums.NodeType;
+import org.dromara.warm.flow.orm.entity.FlowNode;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;

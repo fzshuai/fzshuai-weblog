@@ -1,7 +1,7 @@
 package top.fzshuai.workflow.event;
 
 import cn.hutool.core.collection.CollUtil;
-import top.fzshuai.warm.flow.core.entity.Task;
+import org.dromara.warm.flow.core.entity.Task;
 import top.fzshuai.workflow.domain.bo.FlowCopyBo;
 
 import java.util.List;

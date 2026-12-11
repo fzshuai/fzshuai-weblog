@@ -2,7 +2,7 @@ package top.fzshuai.common.sms.config;
 
 import top.fzshuai.common.sms.core.dao.PlusSmsDao;
 import top.fzshuai.common.sms.handler.SmsExceptionHandler;
-import top.fzshuai.sms4j.api.dao.SmsDao;
+import org.dromara.sms4j.api.dao.SmsDao;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration;
 import org.springframework.context.annotation.Bean;

@@ -1,8 +1,8 @@
 package top.fzshuai.workflow.domain.context;
 
 import lombok.Data;
-import top.fzshuai.warm.flow.core.entity.Instance;
-import top.fzshuai.warm.flow.orm.entity.FlowTask;
+import org.dromara.warm.flow.core.entity.Instance;
+import org.dromara.warm.flow.orm.entity.FlowTask;
 import top.fzshuai.workflow.domain.bo.CompleteTaskBo;
 
 /**

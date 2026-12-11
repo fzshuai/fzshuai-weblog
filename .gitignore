@@ -9,3 +9,4 @@ node_modules/
 logs/
 *.log
 .DS_Store
+.flattened-pom.xml

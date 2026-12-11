@@ -3,7 +3,7 @@ package top.fzshuai.workflow.domain.vo;
 import lombok.Data;
 import top.fzshuai.common.translation.annotation.Translation;
 import top.fzshuai.common.translation.constant.TransConstant;
-import top.fzshuai.warm.flow.core.entity.User;
+import org.dromara.warm.flow.core.entity.User;
 import top.fzshuai.workflow.common.constant.FlowConstant;
 
 import java.io.Serial;

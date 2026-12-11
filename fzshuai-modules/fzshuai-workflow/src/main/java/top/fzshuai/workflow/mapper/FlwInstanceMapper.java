@@ -3,7 +3,7 @@ package top.fzshuai.workflow.mapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.yulichang.base.MPJBaseMapper;
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
-import top.fzshuai.warm.flow.orm.entity.FlowInstance;
+import org.dromara.warm.flow.orm.entity.FlowInstance;
 import top.fzshuai.workflow.domain.vo.FlowInstanceVo;
 
 /**

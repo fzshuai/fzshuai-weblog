@@ -1,6 +1,6 @@
 package top.fzshuai.common.elasticsearch.config;
 
-import top.fzshuai.easyes.spring.annotation.EsMapperScan;
+import org.dromara.easyes.spring.annotation.EsMapperScan;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 

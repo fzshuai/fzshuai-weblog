@@ -3,7 +3,7 @@ package top.fzshuai.common.sms;
 import cn.hutool.http.HttpStatus;
 import top.fzshuai.common.core.domain.R;
 import top.fzshuai.common.sms.handler.SmsExceptionHandler;
-import top.fzshuai.sms4j.comm.exception.SmsBlendException;
+import org.dromara.sms4j.comm.exception.SmsBlendException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;

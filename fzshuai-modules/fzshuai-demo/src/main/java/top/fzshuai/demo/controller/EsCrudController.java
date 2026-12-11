@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import top.fzshuai.common.core.domain.R;
 import top.fzshuai.demo.domain.Document;
 import top.fzshuai.demo.esmapper.DocumentMapper;
-import top.fzshuai.easyes.core.conditions.select.LambdaEsQueryWrapper;
+import org.dromara.easyes.core.conditions.select.LambdaEsQueryWrapper;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.*;
 

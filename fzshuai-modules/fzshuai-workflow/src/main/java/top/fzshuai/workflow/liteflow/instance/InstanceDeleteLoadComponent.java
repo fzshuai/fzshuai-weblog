@@ -7,8 +7,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import top.fzshuai.common.core.utils.StreamUtils;
 import top.fzshuai.common.mybatis.core.query.QueryBuilder;
-import top.fzshuai.warm.flow.orm.entity.FlowInstance;
-import top.fzshuai.warm.flow.orm.mapper.FlowInstanceMapper;
+import org.dromara.warm.flow.orm.entity.FlowInstance;
+import org.dromara.warm.flow.orm.mapper.FlowInstanceMapper;
 import top.fzshuai.workflow.common.ConditionalOnEnable;
 import top.fzshuai.workflow.domain.context.InstanceDeleteContext;
 

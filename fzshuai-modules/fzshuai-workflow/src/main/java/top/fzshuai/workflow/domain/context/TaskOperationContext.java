@@ -1,9 +1,9 @@
 package top.fzshuai.workflow.domain.context;
 
 import lombok.Data;
-import top.fzshuai.warm.flow.core.workflow.context.OperatorContext;
-import top.fzshuai.warm.flow.core.entity.Task;
-import top.fzshuai.warm.flow.orm.entity.FlowNode;
+import org.dromara.warm.flow.core.workflow.context.OperatorContext;
+import org.dromara.warm.flow.core.entity.Task;
+import org.dromara.warm.flow.orm.entity.FlowNode;
 import top.fzshuai.workflow.common.enums.TaskOperationEnum;
 import top.fzshuai.workflow.domain.bo.TaskOperationBo;
 

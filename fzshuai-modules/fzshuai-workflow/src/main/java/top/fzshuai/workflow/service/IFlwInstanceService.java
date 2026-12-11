@@ -2,7 +2,7 @@ package top.fzshuai.workflow.service;
 
 import top.fzshuai.common.core.domain.PageResult;
 import top.fzshuai.common.mybatis.core.page.PageQuery;
-import top.fzshuai.warm.flow.orm.entity.FlowInstance;
+import org.dromara.warm.flow.orm.entity.FlowInstance;
 import top.fzshuai.workflow.domain.bo.FlowCancelBo;
 import top.fzshuai.workflow.domain.bo.FlowInstanceBo;
 import top.fzshuai.workflow.domain.bo.FlowInvalidBo;

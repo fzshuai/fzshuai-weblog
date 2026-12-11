@@ -2,8 +2,8 @@ package top.fzshuai.workflow.handler;
 
 import lombok.extern.slf4j.Slf4j;
 import top.fzshuai.common.core.utils.SpringUtils;
-import top.fzshuai.warm.flow.core.entity.Instance;
-import top.fzshuai.warm.flow.core.entity.Task;
+import org.dromara.warm.flow.core.entity.Instance;
+import org.dromara.warm.flow.core.entity.Task;
 import top.fzshuai.workflow.api.event.ProcessDeleteEvent;
 import top.fzshuai.workflow.api.event.ProcessEvent;
 import top.fzshuai.workflow.api.event.ProcessTaskEvent;

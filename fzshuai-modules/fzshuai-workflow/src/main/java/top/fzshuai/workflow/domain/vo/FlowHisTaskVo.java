@@ -4,7 +4,7 @@ import lombok.Data;
 import top.fzshuai.common.core.utils.DateUtils;
 import top.fzshuai.common.translation.annotation.Translation;
 import top.fzshuai.common.translation.constant.TransConstant;
-import top.fzshuai.warm.flow.core.enums.CooperateType;
+import org.dromara.warm.flow.core.enums.CooperateType;
 import top.fzshuai.workflow.common.constant.FlowConstant;
 
 import java.io.Serial;

@@ -11,7 +11,7 @@ import top.fzshuai.common.log.enums.BusinessType;
 import top.fzshuai.common.mybatis.core.page.PageQuery;
 import top.fzshuai.common.redis.annotation.RepeatSubmit;
 import top.fzshuai.common.web.core.BaseController;
-import top.fzshuai.warm.flow.core.service.InsService;
+import org.dromara.warm.flow.core.service.InsService;
 import top.fzshuai.workflow.common.ConditionalOnEnable;
 import top.fzshuai.workflow.domain.bo.FlowCancelBo;
 import top.fzshuai.workflow.domain.bo.FlowInstanceBo;

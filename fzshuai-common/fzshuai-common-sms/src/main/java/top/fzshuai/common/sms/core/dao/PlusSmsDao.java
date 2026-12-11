@@ -2,7 +2,7 @@ package top.fzshuai.common.sms.core.dao;
 
 import top.fzshuai.common.core.constant.GlobalConstants;
 import top.fzshuai.common.redis.utils.RedisUtils;
-import top.fzshuai.sms4j.api.dao.SmsDao;
+import org.dromara.sms4j.api.dao.SmsDao;
 
 import java.time.Duration;
 

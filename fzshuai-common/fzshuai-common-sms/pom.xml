@@ -19,7 +19,7 @@
 
         <!-- 短信模块 -->
         <dependency>
-            <groupId>top.fzshuai.sms4j</groupId>
+            <groupId>org.dromara.sms4j</groupId>
             <artifactId>sms4j-spring-boot-starter</artifactId>
         </dependency>
 

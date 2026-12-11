@@ -1,7 +1,7 @@
 package top.fzshuai.workflow.domain.context;
 
 import lombok.Data;
-import top.fzshuai.warm.flow.orm.entity.FlowInstance;
+import org.dromara.warm.flow.orm.entity.FlowInstance;
 
 import java.util.Collection;
 import java.util.List;
