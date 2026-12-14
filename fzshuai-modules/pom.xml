@@ -16,6 +16,7 @@
     </description>
 
     <modules>
+        <module>fzshuai-blog</module>
         <module>fzshuai-demo</module>
         <module>fzshuai-generator</module>
         <module>fzshuai-job</module>
