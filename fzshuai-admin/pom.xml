@@ -80,6 +80,12 @@
             <artifactId>fzshuai-system</artifactId>
         </dependency>
 
+        <!-- 博客业务模块 -->
+        <dependency>
+            <groupId>top.fzshuai</groupId>
+            <artifactId>fzshuai-blog</artifactId>
+        </dependency>
+
         <!-- 调度任务模块 -->
         <dependency>
             <groupId>top.fzshuai</groupId>

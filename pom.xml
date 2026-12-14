@@ -424,6 +424,12 @@
                 <version>${revision}</version>
             </dependency>
 
+            <dependency>
+                <groupId>top.fzshuai</groupId>
+                <artifactId>fzshuai-blog</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
             <!-- 调度任务模块 -->
             <dependency>
                 <groupId>top.fzshuai</groupId>
