@@ -111,7 +111,7 @@ public class PhotoController extends BaseController {
     /**
      * 修改照片所属相册·
      */
-    @SaCheckPermission("photo:photo:edit")
+    @SaCheckPermission("blog:photo:edit")
     @Log(title = "照片管理", businessType = BusinessType.UPDATE)
     @PutMapping("/album")
     public R<Void> editPhotoAlbum(@RequestBody UpdateAlbumDto updateAlbumDto) {

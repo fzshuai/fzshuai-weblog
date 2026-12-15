@@ -87,7 +87,7 @@ public class CategoryController extends BaseController {
     /**
      * 新增文章分类
      */
-    // @SaCheckPermission("blog:category:add")
+    @SaCheckPermission("blog:category:add")
     @Log(title = "文章分类", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
