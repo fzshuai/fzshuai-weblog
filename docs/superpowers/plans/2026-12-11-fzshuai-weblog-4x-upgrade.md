@@ -659,6 +659,13 @@ clone 需网络，按沙箱提示授权。
 - SnailJob server 未常驻，应用日志 `JobExecutorRegistrar UNAVAILABLE` 属预期噪音。
 - 正式集成/契约测试规划在 D1（`docs/api-contract.md` + `BlogApiContractTest`）。
 
+### C 阶段（M3，进行中）
+
+| Task | 状态 | 提交 | 验收结论 |
+|---|---|---|---|
+| C1 | ✅ | `874a5c9`（admin-ui 4.X） | plus-ui 6.X-Vue 骨架导入；`npm install --legacy-peer-deps` 成功（356 包）；`npm run dev` 登录页 200，`/dev-api/auth/code` 经代理返回验证码 |
+| C2 | ✅ | `6b85b9e`（admin-ui）、`3f8e384`（后端 SQL） | 站点标题/logo/登录页/注册页/首页/导航栏品牌化为 Fzshuai-Weblog；移除 RuoYiGit/RuoYiDoc；替换 logo/favicon；admin 昵称改为 fzshuai；登录页截图验收通过；`npm run build:prod` 成功 |
+
 ---
 
 ## 设计文档覆盖映射（自审用）
