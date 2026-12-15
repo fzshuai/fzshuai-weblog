@@ -348,6 +348,11 @@ easy-es:
       # 数据刷新策略,默认为不刷新
       refresh-policy: immediate
 
+--- # 博客配置
+search:
+  # 搜索模式: mysql(数据库查询) / es(Easy-ES，需开启 easy-es.enable)
+  mode: mysql
+
 --- # MCP 服务端配置
 spring.ai.mcp:
   server:
