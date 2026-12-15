@@ -39,7 +39,7 @@ public class ArticleTag extends BaseEntity {
 
     /**
      * 删除标志（0代表存在 1代表删除）
+     * <p>关联表为复合主键，使用物理删除，避免逻辑删后重新绑定同一标签触发主键冲突</p>
      */
-    @TableLogic
     private String delFlag;
 }
