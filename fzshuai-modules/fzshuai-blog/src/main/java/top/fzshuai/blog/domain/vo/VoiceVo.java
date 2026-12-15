@@ -1,5 +1,8 @@
 package top.fzshuai.blog.domain.vo;
 
+import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.domain.ChatRecord;
+
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,6 +16,7 @@ import java.util.Date;
  * @since 2023/5/3
  */
 @Data
+@AutoMapper(target = ChatRecord.class)
 public class VoiceVo implements Serializable {
 
     private static final long serialVersionUID = 1L;

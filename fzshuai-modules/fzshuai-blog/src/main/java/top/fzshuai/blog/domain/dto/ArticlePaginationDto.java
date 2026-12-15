@@ -1,5 +1,8 @@
 package top.fzshuai.blog.domain.dto;
 
+import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.domain.Article;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,6 +20,7 @@ import top.fzshuai.common.translation.constant.TransConstant;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@AutoMapper(target = Article.class)
 public class ArticlePaginationDto {
 
     /**

@@ -1,5 +1,8 @@
 package top.fzshuai.blog.domain.dto;
 
+import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.domain.vo.ArticleSearchVo;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,6 +23,7 @@ import org.dromara.easyes.annotation.rely.FieldType;
 @AllArgsConstructor
 @NoArgsConstructor
 @IndexName("article")
+@AutoMapper(target = ArticleSearchVo.class)
 public class ArticleSearchDto {
 
     /**

@@ -1,5 +1,8 @@
 package top.fzshuai.blog.domain.vo;
 
+import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.domain.Article;
+
 import lombok.Data;
 
 import java.io.Serializable;
@@ -12,6 +15,7 @@ import java.util.Date;
  * @since 2023/5/3
  */
 @Data
+@AutoMapper(target = Article.class)
 public class ArchiveVo implements Serializable {
 
     private static final long serialVersionUID = 1L;

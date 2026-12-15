@@ -1,5 +1,8 @@
 package top.fzshuai.blog.domain.dto;
 
+import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.domain.Article;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -19,6 +22,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@AutoMapper(target = Article.class)
 public class ArticleRecommendDto {
 
     /**

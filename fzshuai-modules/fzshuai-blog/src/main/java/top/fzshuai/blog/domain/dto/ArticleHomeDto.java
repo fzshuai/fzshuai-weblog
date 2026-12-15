@@ -1,5 +1,8 @@
 package top.fzshuai.blog.domain.dto;
 
+import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.domain.vo.ArticleHomeVo;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -19,6 +22,7 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@AutoMapper(target = ArticleHomeVo.class)
 public class ArticleHomeDto {
 
     /**

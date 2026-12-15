@@ -1,5 +1,8 @@
 package top.fzshuai.blog.domain.dto;
 
+import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.domain.Tag;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,6 +18,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@AutoMapper(target = Tag.class)
 public class TagDto {
 
     /**
