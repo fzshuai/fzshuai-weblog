@@ -21,6 +21,7 @@ import top.fzshuai.common.satoken.utils.LoginHelper;
 import top.fzshuai.common.core.utils.StringUtils;
 import top.fzshuai.blog.utils.BlogPageUtils;
 import top.fzshuai.common.redis.utils.RedisUtils;
+import top.fzshuai.system.domain.vo.SysOssVo;
 import top.fzshuai.system.mapper.SysOssMapper;
 
 import java.util.*;
@@ -130,10 +131,14 @@ public class TalkServiceImpl implements ITalkService {
         result.forEach(item -> {
             if (Objects.nonNull(item.getImages())) {
                 List<String> list = Arrays.asList(item.getImages().split(","));
-                // 将图片转换为url路径
+                // 将图片转换为url路径（非数字视为可直接访问的 URL）
                 List<String> urlList = new ArrayList<>();
-                for (int i = 0; i < list.size(); i++) {
-                    String url = ossMapper.selectVoById(Long.parseLong(list.get(i))).getUrl();
+                for (String image : list) {
+                    String url = image;
+                    if (StringUtils.isNumeric(image)) {
+                        SysOssVo ossVo = ossMapper.selectVoById(Long.parseLong(image));
+                        url = Objects.nonNull(ossVo) ? ossVo.getUrl() : image;
+                    }
                     urlList.add(url);
                     item.setImages(url);
                 }

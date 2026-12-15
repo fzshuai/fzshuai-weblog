@@ -22,11 +22,12 @@
         <result property="updateBy" column="update_by"/>
     </resultMap>
 
+    <!-- 6.1.0 基线 sys_user 无 web_site 字段，保留旧响应结构，网站信息返回 null -->
     <select id="selectCommentList" resultType="top.fzshuai.blog.domain.dto.CommentDto">
         SELECT
         u.nick_name,
         u.avatar,
-        u.web_site,
+        null AS web_site,
         c.user_id,
         c.comment_id,
         c.comment_content,
@@ -57,10 +58,10 @@
         c.user_id,
         u.nick_name,
         u.avatar,
-        u.web_site,
+        null AS web_site,
         c.reply_user_id,
         r.nick_name AS reply_nickname,
-        r.web_site AS reply_web_site,
+        null AS reply_web_site,
         c.comment_id,
         c.parent_id,
         c.comment_content,
@@ -124,10 +125,10 @@
         SELECT c.user_id,
                u.nick_name,
                u.avatar,
-               u.web_site,
+               null AS web_site,
                c.reply_user_id,
                r.nick_name as reply_nickname,
-               r.web_site  as reply_web_site,
+               null AS reply_web_site,
                c.comment_id,
                c.parent_id,
                c.comment_content,
