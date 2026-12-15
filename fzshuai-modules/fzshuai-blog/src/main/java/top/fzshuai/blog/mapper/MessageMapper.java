@@ -8,7 +8,7 @@ import top.fzshuai.common.mybatis.core.mapper.BaseMapperPlus;
  * 留言Mapper接口
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 public interface MessageMapper extends BaseMapperPlus<Message, MessageVo> {
 

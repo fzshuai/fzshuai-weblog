@@ -13,7 +13,7 @@ import top.fzshuai.common.mybatis.core.domain.BaseEntity;
  * 文章标签对象 blog_tag
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @Builder

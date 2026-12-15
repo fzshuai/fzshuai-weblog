@@ -8,7 +8,7 @@ import org.springframework.web.socket.server.standard.ServerEndpointExporter;
  * websocket配置类
  *
  * @author fzshuai
- * @date 2022/04/04 11:10
+ * @since 2022/4/4
  * @since 1.0
  */
 @Configuration

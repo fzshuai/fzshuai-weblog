@@ -17,7 +17,7 @@ import java.util.List;
  * 文章视图对象 blog_article
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @ExcelIgnoreUnannotated

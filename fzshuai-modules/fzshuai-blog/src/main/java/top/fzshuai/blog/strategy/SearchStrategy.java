@@ -7,7 +7,7 @@ import java.util.List;
  * 搜索策略
  *
  * @author fzshuai
- * @date 2022/05/05 16:54
+ * @since 2022/5/5
  * @since 1.0
  */
 public interface SearchStrategy {

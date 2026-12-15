@@ -11,7 +11,7 @@ import java.util.List;
  * 文章和文章标签关联Mapper接口
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 public interface ArticleTagMapper extends BaseMapperPlus<ArticleTag, ArticleTagVo> {
 

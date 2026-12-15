@@ -16,7 +16,7 @@ import jakarta.validation.constraints.*;
  * 文章和文章标签关联业务对象 blog_article_tag
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AutoMapper(target = ArticleTag.class, reverseConvertGenerate = false)

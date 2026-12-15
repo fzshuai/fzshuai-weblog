@@ -14,7 +14,7 @@ import jakarta.validation.Valid;
  * 网站配置
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Validated
 @RequiredArgsConstructor

@@ -18,7 +18,7 @@ import java.util.List;
  * 文章业务对象 blog_article
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AutoMapper(target = Article.class, reverseConvertGenerate = false)

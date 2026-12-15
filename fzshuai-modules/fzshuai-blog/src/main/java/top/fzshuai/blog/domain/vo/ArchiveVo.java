@@ -9,7 +9,7 @@ import java.util.Date;
  * 归档文章
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 public class ArchiveVo implements Serializable {

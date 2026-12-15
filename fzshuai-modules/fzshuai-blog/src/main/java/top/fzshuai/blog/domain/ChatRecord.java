@@ -10,7 +10,7 @@ import top.fzshuai.common.mybatis.core.domain.BaseEntity;
  * 聊天记录对象 blog_chat_record
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

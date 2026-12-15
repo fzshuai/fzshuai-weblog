@@ -7,7 +7,7 @@ import lombok.Getter;
  * 文章状态枚举
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Getter
 @AllArgsConstructor

@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
  * 更新相册封装类
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 public class UpdateAlbumDto {

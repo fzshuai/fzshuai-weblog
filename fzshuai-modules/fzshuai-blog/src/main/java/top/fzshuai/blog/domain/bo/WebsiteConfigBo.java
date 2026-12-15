@@ -17,7 +17,7 @@ import jakarta.validation.constraints.*;
  * 网站配置业务对象 blog_website_config
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AutoMapper(target = WebsiteConfig.class, reverseConvertGenerate = false)

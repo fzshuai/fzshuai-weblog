@@ -18,7 +18,7 @@ import java.util.List;
  * 说说业务对象 blog_talk
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AutoMapper(target = Talk.class, reverseConvertGenerate = false)

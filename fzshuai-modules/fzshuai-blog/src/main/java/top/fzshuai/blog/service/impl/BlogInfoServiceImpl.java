@@ -36,7 +36,7 @@ import static top.fzshuai.blog.constant.BlogConstant.*;
  * 博客信息服务
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @RequiredArgsConstructor
 @Service

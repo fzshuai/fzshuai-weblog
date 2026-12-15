@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Param;
  * 相册Mapper接口
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 public interface AlbumMapper extends BaseMapperPlus<Album, AlbumVo> {
 

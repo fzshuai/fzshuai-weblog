@@ -16,7 +16,7 @@ import java.util.Objects;
  * 敏感词过滤工具类（需要在resource下放置敏感词文件）
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  **/
 @Log4j2
 @Component

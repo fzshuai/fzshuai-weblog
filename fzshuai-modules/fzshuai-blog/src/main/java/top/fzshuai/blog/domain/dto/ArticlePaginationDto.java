@@ -11,7 +11,7 @@ import top.fzshuai.common.translation.constant.TransConstant;
  * 文章上下篇
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AllArgsConstructor

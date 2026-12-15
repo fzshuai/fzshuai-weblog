@@ -35,7 +35,7 @@ import static top.fzshuai.blog.enums.ChatTypeEnum.*;
 
 /**
  * @author fzshuai
- * @date 2022/05/04 11:10
+ * @since 2022/5/4
  * @since 1.0
  */
 @ServerEndpoint(value = "/websocket/{userName}", configurator = WebSocketService.ChatConfigurator.class)

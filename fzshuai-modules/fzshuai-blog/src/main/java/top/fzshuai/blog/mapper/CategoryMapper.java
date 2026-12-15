@@ -11,7 +11,7 @@ import java.util.List;
  * 文章分类Mapper接口
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 public interface CategoryMapper extends BaseMapperPlus<Category, CategoryVo> {
 

@@ -15,7 +15,7 @@ import java.io.Serializable;
  * 友人链接视图对象 blog_friend_link
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @ExcelIgnoreUnannotated

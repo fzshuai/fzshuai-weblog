@@ -15,7 +15,7 @@ import java.util.List;
  * 照片Service接口
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 public interface IPhotoService {
 

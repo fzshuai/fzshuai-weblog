@@ -17,7 +17,7 @@ import jakarta.validation.constraints.NotNull;
  * 相册业务对象 blog_photo_album
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AutoMapper(target = Album.class, reverseConvertGenerate = false)

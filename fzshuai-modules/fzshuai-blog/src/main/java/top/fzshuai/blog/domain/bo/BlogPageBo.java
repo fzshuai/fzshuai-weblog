@@ -17,7 +17,7 @@ import jakarta.validation.constraints.NotNull;
  * 页面业务对象 blog_page
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AutoMapper(target = BlogPage.class, reverseConvertGenerate = false)

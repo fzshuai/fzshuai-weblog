@@ -15,7 +15,7 @@ import java.io.Serializable;
  * 留言视图对象 blog_message
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @ExcelIgnoreUnannotated

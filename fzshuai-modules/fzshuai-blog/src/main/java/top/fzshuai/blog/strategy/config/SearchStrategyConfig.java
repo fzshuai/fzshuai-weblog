@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 搜索策略配置
  *
  * @author fzshuai
- * @date 2023/09/03 18:10
+ * @since 2023/9/3
  * @since 1.0
  */
 public class SearchStrategyConfig {

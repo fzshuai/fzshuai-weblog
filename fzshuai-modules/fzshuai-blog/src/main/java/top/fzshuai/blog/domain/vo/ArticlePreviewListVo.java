@@ -13,7 +13,7 @@ import java.util.List;
  * 文章预览列表
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @Builder

@@ -17,7 +17,7 @@ import jakarta.validation.constraints.*;
  * 留言业务对象 blog_message
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AutoMapper(target = Message.class, reverseConvertGenerate = false)

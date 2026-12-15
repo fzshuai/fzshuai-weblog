@@ -17,7 +17,7 @@ import jakarta.validation.constraints.*;
  * 友人链接业务对象 blog_friend_link
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 @Data
 @AutoMapper(target = FriendLink.class, reverseConvertGenerate = false)

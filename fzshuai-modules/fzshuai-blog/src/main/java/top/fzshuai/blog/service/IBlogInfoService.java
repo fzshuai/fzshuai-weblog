@@ -7,7 +7,7 @@ import top.fzshuai.blog.domain.vo.BlogInfoVo;
  * 博客信息服务
  *
  * @author fzshuai
- * @date 2023-05-03
+ * @since 2023/5/3
  */
 public interface IBlogInfoService {
 
