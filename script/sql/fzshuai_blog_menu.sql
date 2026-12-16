@@ -2,11 +2,14 @@
 -- 博客管理菜单与按钮权限
 -- 适用版本：RuoYi-Vue-Plus 6.1.0 / Fzshuai-Weblog 4.X
 -- menu_id 使用 2000-2999 段，避开官方菜单雪花 ID
+-- 附带博客字典 article_type / article_status，以及隐藏菜单「发布文章」（/blog/publish）
 -- 脚本可重复执行：先清理本段菜单及角色关联，再重新插入
 -- ----------------------------
 
 delete from sys_role_menu where menu_id between 2000 and 2999;
 delete from sys_menu where menu_id between 2000 and 2999;
+delete from sys_dict_data where dict_type in ('article_type', 'article_status');
+delete from sys_dict_type where dict_type in ('article_type', 'article_status');
 
 insert into sys_menu values(2000, '博客管理', 0, 2, 'blog', null, '', 'N', 'Y', 'M', '0', '0', '', 'excel', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '博客管理目录');
 insert into sys_menu values(2001, '文章管理', 2000, 1, 'article', 'blog/article/index', '', 'N', 'Y', 'C', '0', '0', 'blog:article:list', '#', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '文章管理菜单');
@@ -73,5 +76,23 @@ insert into sys_menu values(2061, '页面删除', 2010, 4, '', '', '', 'N', 'Y',
 insert into sys_menu values(2062, '页面导出', 2010, 5, '', '', '', 'N', 'Y', 'F', '0', '0', 'blog:page:export', '#', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '');
 
 -- ----------------------------
--- 初始化完成：博客管理目录 + 12 个菜单 + 50 个按钮
+-- 隐藏菜单：发布/修改文章页（由文章列表「新增」「编辑」跳转进入，不在侧边栏显示）
+-- ----------------------------
+insert into sys_menu values(2063, '发布文章', 2000, 13, 'publish', 'blog/article/publish/index', '', 'N', 'N', 'C', '1', '0', 'blog:article:add', '#', '/blog/article', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '发布/修改文章页面（隐藏菜单）');
+
+-- ----------------------------
+-- 博客字典：文章类型 / 文章状态（沿用 3.X 的字典定义）
+-- ----------------------------
+insert into sys_dict_type values(1761500000000000016, '文章类型', 'article_type', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '文章类型列表');
+insert into sys_dict_type values(1761500000000000017, '文章状态', 'article_status', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '文章状态列表');
+
+insert into sys_dict_data values(1761600000000000069, 1, '原创', '1', 'article_type', '', 'success', 'N', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '原创');
+insert into sys_dict_data values(1761600000000000070, 2, '转载', '2', 'article_type', '', 'danger', 'N', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '转载');
+insert into sys_dict_data values(1761600000000000071, 3, '翻译', '3', 'article_type', '', 'warning', 'N', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '翻译');
+insert into sys_dict_data values(1761600000000000072, 1, '公开', '1', 'article_status', '', 'success', 'N', 1761000000000000103, 1761100000000000001, sysdate(), null, null, null);
+insert into sys_dict_data values(1761600000000000073, 2, '私密', '2', 'article_status', '', 'warning', 'N', 1761000000000000103, 1761100000000000001, sysdate(), null, null, null);
+insert into sys_dict_data values(1761600000000000074, 3, '评论可见', '3', 'article_status', '', 'primary', 'N', 1761000000000000103, 1761100000000000001, sysdate(), null, null, null);
+
+-- ----------------------------
+-- 初始化完成：博客管理目录 + 12 个菜单 + 50 个按钮 + 1 个隐藏菜单 + 2 组字典
 -- ----------------------------
