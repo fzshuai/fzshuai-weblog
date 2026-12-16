@@ -665,6 +665,21 @@ clone 需网络，按沙箱提示授权。
 |---|---|---|---|
 | C1 | ✅ | `874a5c9`（admin-ui 4.X） | plus-ui 6.X-Vue 骨架导入；`npm install --legacy-peer-deps` 成功（356 包）；`npm run dev` 登录页 200，`/dev-api/auth/code` 经代理返回验证码 |
 | C2 | ✅ | `6b85b9e`（admin-ui）、`3f8e384`（后端 SQL） | 站点标题/logo/登录页/注册页/首页/导航栏品牌化为 Fzshuai-Weblog；移除 RuoYiGit/RuoYiDoc；替换 logo/favicon；admin 昵称改为 fzshuai；登录页截图验收通过；`npm run build:prod` 成功 |
+| C3 | ✅ | `3ddf214`（admin-ui） | 18 个官方页面（system/monitor/tool）无控制台/接口错误；公告新增-查询-删除闭环通过；`/v3/api-docs` 与 `/swagger-ui/index.html` 返回 200 |
+| C4 | ✅ | `f9983bb`、`2c17f79`（admin-ui）；`1a6696a`、`9833bbe`（后端） | 12 模块 API/页面 + 发布文章页（隐藏菜单 2063）+ 字典 `article_type`/`article_status`；Playwright 冒烟 24/24（13 路由、分类/标签/友链/说说/页面 CRUD、评论/留言审核、相册→照片上传/批删、发布文章、网站配置、关于我）；`vue-tsc`/`oxlint`/`oxfmt`/`build:prod` 全部通过 |
+
+**C 阶段修复记录（冒烟中发现）：**
+
+- `f9983bb`：发布页设置弹窗改用 `showDialog`，避免 `resetForm` 清空已输入的标题/正文；相册封面去掉 `@click.stop`，点击卡片可进入照片页。
+- `2c17f79`：`ImageUpload` 对非 ossId 字符串按 URL 回显（兼容 3.X 网站配置头像等 URL 值）；`uploadOss` 关闭前端重复提交守卫（`FormData` 序列化后无法区分，多文件并发上传被误拦）。
+- `9833bbe`：留言 `auditMessage` 原写 `"Y"/"N"`，与 `BlogConstant.YES/NO`（1/0）及列表 MapStruct `Integer` 转换冲突导致 500，统一为 `String.valueOf(YES/NO)`；查询条件同步转为字符串。
+- 冒烟脚本：`logs/c4-verify.ps1`（启动 S3 mock + 后端 + Vite 后执行 `logs/pw/c4-verify.mjs`），最近一轮 `logs/c4-verify-run4.log` PASS=24 FAIL=0。
+
+**C 阶段遗留与说明：**
+
+- 本机无 MinIO，OSS 上传通过零依赖 S3 mock（`logs/s3mock/server.mjs`，`127.0.0.1:9000`）验证；真实 MinIO 联调留到 C6/D2。
+- 3.X 旧库 `blog_message.is_review` 可能存在 `'Y'/'N'` 历史值，升级时需归一化为 `'1'/'0'`（D3 部署文档补充 `UPDATE` 语句）。
+- 网站配置头像/收款码在 3.X 为 URL 语义，4.X 界面可回显；重新上传后存 ossId（`@Translation` 翻译为 URL）。
 
 ---
 
