@@ -110,7 +110,7 @@ public class MessageServiceImpl implements IMessageService {
         lqw.eq(StringUtils.isNotBlank(bo.getIpAddress()), Message::getIpAddress, bo.getIpAddress());
         lqw.eq(StringUtils.isNotBlank(bo.getIpSource()), Message::getIpSource, bo.getIpSource());
         lqw.eq(bo.getTime() != null, Message::getTime, bo.getTime());
-        lqw.eq(bo.getIsReview() != null, Message::getIsReview, bo.getIsReview());
+        lqw.eq(bo.getIsReview() != null, Message::getIsReview, String.valueOf(bo.getIsReview()));
         return lqw;
     }
 
@@ -167,7 +167,7 @@ public class MessageServiceImpl implements IMessageService {
     @Override
     public Boolean auditMessage(Long messageId, Boolean review) {
         return baseMapper.update(null, new LambdaUpdateWrapper<Message>()
-            .set(Message::getIsReview, review ? "Y" : "N")
+            .set(Message::getIsReview, String.valueOf(review ? YES : NO))
             .eq(Message::getMessageId, messageId)) > 0;
     }
 
