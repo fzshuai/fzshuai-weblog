@@ -667,6 +667,7 @@ clone 需网络，按沙箱提示授权。
 | C2 | ✅ | `6b85b9e`（admin-ui）、`3f8e384`（后端 SQL） | 站点标题/logo/登录页/注册页/首页/导航栏品牌化为 Fzshuai-Weblog；移除 RuoYiGit/RuoYiDoc；替换 logo/favicon；admin 昵称改为 fzshuai；登录页截图验收通过；`npm run build:prod` 成功 |
 | C3 | ✅ | `3ddf214`（admin-ui） | 18 个官方页面（system/monitor/tool）无控制台/接口错误；公告新增-查询-删除闭环通过；`/v3/api-docs` 与 `/swagger-ui/index.html` 返回 200 |
 | C4 | ✅ | `f9983bb`、`2c17f79`（admin-ui）；`1a6696a`、`9833bbe`（后端） | 12 模块 API/页面 + 发布文章页（隐藏菜单 2063）+ 字典 `article_type`/`article_status`；Playwright 冒烟 24/24（13 路由、分类/标签/友链/说说/页面 CRUD、评论/留言审核、相册→照片上传/批删、发布文章、网站配置、关于我）；`vue-tsc`/`oxlint`/`oxfmt`/`build:prod` 全部通过 |
+| C5 | ✅ | 无代码改动（页面已用 `v-hasPermi`，路由由后端菜单驱动） | 权限对账：页面 perms ⊆ 菜单 SQL = Controller `@SaCheckPermission`；Playwright 13/13（普通角色仅见 文章/分类/标签 且按钮按 perms 隐藏、未授权路由 404、发布文章隐藏菜单可访问、接口鉴权 403/200、admin 全量菜单且隐藏菜单不显示）；夹具 `logs/pw/c5-fixture.sql`，验证 `logs/c5-verify-run5.log` |
 
 **C 阶段修复记录（冒烟中发现）：**
 
@@ -680,6 +681,7 @@ clone 需网络，按沙箱提示授权。
 - 本机无 MinIO，OSS 上传通过零依赖 S3 mock（`logs/s3mock/server.mjs`，`127.0.0.1:9000`）验证；真实 MinIO 联调留到 C6/D2。
 - 3.X 旧库 `blog_message.is_review` 可能存在 `'Y'/'N'` 历史值，升级时需归一化为 `'1'/'0'`（D3 部署文档补充 `UPDATE` 语句）。
 - 网站配置头像/收款码在 3.X 为 URL 语义，4.X 界面可回显；重新上传后存 ossId（`@Translation` 翻译为 URL）。
+- 角色需分配隐藏菜单「发布文章」(2063) 才能从文章列表进入发布页；C5 验证用的「博客编辑」角色/用户为临时夹具，运行后已清理。
 
 ---
 
