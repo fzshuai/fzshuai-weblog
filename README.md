@@ -91,7 +91,8 @@ fzshuai-weblog
 2. 修改 `fzshuai-admin/src/main/resources/application-dev.yml` 中的 MySQL、Redis 连接信息
 3. 启动后端：`mvn -pl fzshuai-admin -am spring-boot:run`，访问 `http://localhost:8080`，默认账号 `admin / admin123`
 4. 启动后台 UI：`fzshuai-admin-ui` 4.X 分支执行 `npm install && npm run dev`；前台 UI 使用 `fzshuai-weblog-ui` 3.X 分支，无需改动
-5. 文件上传：`sys_oss_config` 默认指向 MinIO（`127.0.0.1:9000`），部署时改为实际的 S3/MinIO 配置
+5. 生产部署：后台 UI 执行 `npm run build:prod`，`dist` 交由 Nginx 托管，`/prod-api/` 反向代理到后端 8080（配置参考 `script/docker/nginx/conf/nginx.conf`）
+6. 文件上传：`sys_oss_config` 默认指向 MinIO（`127.0.0.1:9000`），部署时改为实际的 S3/MinIO 配置
 
 ## 4.X 升级说明
 
