@@ -28,7 +28,7 @@
 | Node/npm | v20.20.2 / 10.8.2 | 满足 Vite；pnpm 不可用，前端用 npm |
 | Docker | 未安装 | 不使用 Testcontainers/compose，采用本地服务方式 |
 | MySQL | 8.0 服务运行中（3306） | CLI 位于 `D:\Environment\MySQL\MySQL Server 8.0\bin` |
-| Redis | 3.2（Windows 版），6379 在跑 | **不满足 6.1.0 Redis>=6 要求，Task A0 强制升级** |
+| Redis | 7.4.11（Windows Cygwin 版），6379 在跑 | 已满足 6.1.0 Redis>=6 要求（A0 已完成升级） |
 | ES/RabbitMQ/SnailJob | 未运行 | 按需启用；SnailJob 由 A7 启动 |
 | git | 三个仓库已从 Gitee 重新 clone，历史完整 | 可直接在本会话操作 |
 
@@ -52,14 +52,14 @@ $env:Path="$env:JAVA_HOME\bin;D:\Environment\apache-maven-3.8.8\bin;$env:Path"
 
 **Files:** 无代码变更（git/文件系统操作）
 
-- [ ] **Step 1: 升级本地 Redis 到 7.x（前置阻塞项）**
+- [x] **Step 1: 升级本地 Redis 到 7.x（前置阻塞项）**
 
 当前 `D:\Environment\redis-3.2` 版本过旧。下载 Windows 版 Redis 7.x（如 tporadowski/redis 7.0.x）或使用 Memurai/WSL，安装为服务或手动启动。
 
 Run: `D:\Environment\redis-7\redis-cli.exe -p 6379 info server | Select-String redis_version`
 Expected: `redis_version:7.x.x`（>= 6 即可）
 
-- [ ] **Step 2: 确认 git 干净并创建 4.X 分支**
+- [x] **Step 2: 确认 git 干净并创建 4.X 分支**
 
 ```powershell
 cd D:\Code\fzshuai-weblog
@@ -69,7 +69,7 @@ git checkout -b 4.X
 
 Expected: 切换到 `4.X`；如有未提交变更先提交或 stash，不得带病开分支。
 
-- [ ] **Step 3: 备份旧 blog 模块与 script（迁移参考）**
+- [x] **Step 3: 备份旧 blog 模块与 script（迁移参考）**
 
 ```powershell
 New-Item -ItemType Directory -Force D:\tmp\fzshuai-3x-backup | Out-Null
@@ -79,7 +79,7 @@ Copy-Item D:\Code\fzshuai-weblog\script D:\tmp\fzshuai-3x-backup\script -Recurse
 
 Expected: `D:\tmp\fzshuai-3x-backup` 下存在 `fzshuai-blog` 与 `script` 两个目录。
 
-- [ ] **Step 4: 提交基线空提交**
+- [x] **Step 4: 提交基线空提交**
 
 ```powershell
 git commit --allow-empty -m "chore: 开始 4.X 升级（基线 RuoYi-Vue-Plus 6.1.0）"
@@ -93,7 +93,7 @@ Expected: 提交成功，分支上有基线记录。
 - Delete: 工作区旧内容（保留 `.git`、`docs`）
 - Create: 6.1.0 全部模块源码（来自 `D:\Code\RuoYi-Vue-Plus`）
 
-- [ ] **Step 1: 清空工作区（保留 .git 与 docs）**
+- [x] **Step 1: 清空工作区（保留 .git 与 docs）**
 
 执行前确认 Task A0 备份完成、git 干净。旧代码已全部在 git 历史中。
 
@@ -104,7 +104,7 @@ Get-ChildItem $root -Force | Where-Object { $_.Name -notin @('.git', 'docs') } |
 
 Expected: 工作区仅剩 `.git` 与 `docs`。
 
-- [ ] **Step 2: 复制 6.1.0 源码（排除官方 git/IDE/构建产物）**
+- [x] **Step 2: 复制 6.1.0 源码（排除官方 git/IDE/构建产物）**
 
 ```powershell
 robocopy D:\Code\RuoYi-Vue-Plus D:\Code\fzshuai-weblog /E /XD .git .idea .claude .codex .gitee target /XF .gitignore /NFL /NDL /NJH /NJS /NP
@@ -113,7 +113,7 @@ if ($LASTEXITCODE -le 7) { 'robocopy ok' } else { throw "robocopy failed: $LASTE
 
 Expected: 输出 `robocopy ok`；根目录出现 `ruoyi-admin`、`ruoyi-common`、`ruoyi-modules`、`ruoyi-extend`、`ruoyi-api`、`script`、`pom.xml`。
 
-- [ ] **Step 3: 写入项目 .gitignore**
+- [x] **Step 3: 写入项目 .gitignore**
 
 ```powershell
 Set-Content -Path D:\Code\fzshuai-weblog\.gitignore -Value 'target/','*.class','*.jar','!.mvn/wrapper/maven-wrapper.jar','.idea/','*.iml','.vscode/','node_modules/','logs/','*.log','.DS_Store' -Encoding UTF8
@@ -121,7 +121,7 @@ Set-Content -Path D:\Code\fzshuai-weblog\.gitignore -Value 'target/','*.class','
 
 Expected: 文件存在且内容为上述条目（每行一条）。
 
-- [ ] **Step 4: 提交骨架快照**
+- [x] **Step 4: 提交骨架快照**
 
 ```powershell
 git add -A
@@ -136,7 +136,7 @@ Expected: `git log --oneline -1` 显示该提交。
 - Move: 所有 `src/**/org/dromara` -> `src/**/top/fzshuai`
 - Modify: 所有文本文件中的 `org.dromara` / `org/dromara`
 
-- [ ] **Step 1: 移动 Java 包目录**
+- [x] **Step 1: 移动 Java 包目录**
 
 ```powershell
 $root = 'D:\Code\fzshuai-weblog'
@@ -154,7 +154,7 @@ Get-ChildItem $root -Recurse -Directory | Where-Object { $_.FullName -match '\\o
 
 Expected: 每个 `src/main/java` 与 `src/test/java` 下出现 `top/fzshuai`，`org` 目录被删除。
 
-- [ ] **Step 2: 替换文件内容中的包名**
+- [x] **Step 2: 替换文件内容中的包名**
 
 ```powershell
 $root = 'D:\Code\fzshuai-weblog'
@@ -168,7 +168,7 @@ Get-ChildItem $root -Recurse -File | Where-Object { $exts -contains $_.Extension
 
 Expected: 命令执行无报错。
 
-- [ ] **Step 3: 验证无残留**
+- [x] **Step 3: 验证无残留**
 
 ```powershell
 Get-ChildItem D:\Code\fzshuai-weblog -Recurse -File | Select-String -Pattern 'org[./]dromara' | Select-Object -First 5
@@ -182,7 +182,7 @@ Expected: 无输出。
 - Rename: `ruoyi-*` 目录 -> `fzshuai-*`
 - Modify: 全部 pom/脚本/配置中的模块坐标
 
-- [ ] **Step 1: 重命名模块目录（深层优先，先特殊后通用）**
+- [x] **Step 1: 重命名模块目录（深层优先，先特殊后通用）**
 
 ```powershell
 $root = 'D:\Code\fzshuai-weblog'
@@ -198,7 +198,7 @@ Get-ChildItem $root -Recurse -Directory | Where-Object { $_.Name -like 'ruoyi-*'
 
 Expected: `ruoyi-admin`->`fzshuai-admin`、`ruoyi-gen`->`fzshuai-generator`、`ruoyi-common-*`->`fzshuai-common-*` 等。
 
-- [ ] **Step 2: 替换文件内容中的坐标（顺序关键）**
+- [x] **Step 2: 替换文件内容中的坐标（顺序关键）**
 
 ```powershell
 $root = 'D:\Code\fzshuai-weblog'
@@ -212,7 +212,7 @@ Get-ChildItem $root -Recurse -File | Where-Object { $exts -contains $_.Extension
 
 注意：`ruoyi-gen` 必须先于 `ruoyi-` 替换，否则会产生错误的 `fzshuai-gen`。
 
-- [ ] **Step 3: 修改根 pom 版本与品牌**
+- [x] **Step 3: 修改根 pom 版本与品牌**
 
 文件：`D:\Code\fzshuai-weblog\pom.xml`
 
@@ -221,7 +221,7 @@ Get-ChildItem $root -Recurse -File | Where-Object { $exts -contains $_.Extension
 - `<url>` -> `https://gitee.com/fu-zhanshuai/fzshuai-weblog`
 - `<description>` -> `Fzshuai-Weblog 博客系统（基于 RuoYi-Vue-Plus 6.1.0）`
 
-- [ ] **Step 4: 验证无 ruoyi 坐标残留**
+- [x] **Step 4: 验证无 ruoyi 坐标残留**
 
 ```powershell
 Get-ChildItem D:\Code\fzshuai-weblog -Recurse -Filter pom.xml | Select-String -Pattern 'ruoyi' | Select-Object -First 5
@@ -229,7 +229,7 @@ Get-ChildItem D:\Code\fzshuai-weblog -Recurse -Filter pom.xml | Select-String -P
 
 Expected: 无输出（`ry_*.sql` 文件名不属于坐标，允许保留）。
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```powershell
 git add -A
@@ -242,7 +242,7 @@ git commit -m "refactor: 重命名包名与模块坐标为 top.fzshuai / fzshuai
 - Rename/Modify: `fzshuai-admin/src/main/java/top/fzshuai/FzshuaiWeblogApplication.java`
 - Modify: `fzshuai-admin/src/main/resources/application.yml`、`banner.txt`
 
-- [ ] **Step 1: 重命名启动类**
+- [x] **Step 1: 重命名启动类**
 
 ```powershell
 $app = Get-ChildItem D:\Code\fzshuai-weblog\fzshuai-admin\src\main\java -Recurse -Filter DromaraApplication.java
@@ -253,7 +253,7 @@ $newPath = Join-Path $app.DirectoryName 'FzshuaiWeblogApplication.java'
 
 Expected: 文件与类名均为 `FzshuaiWeblogApplication`。
 
-- [ ] **Step 2: 品牌配置**
+- [x] **Step 2: 品牌配置**
 
 修改 `fzshuai-admin/src/main/resources/application.yml`：
 
@@ -261,13 +261,13 @@ Expected: 文件与类名均为 `FzshuaiWeblogApplication`。
 - `spring.application.name`（如存在）-> `Fzshuai-Weblog`
 - 日志包名已由 Task A2 自动替换，无需手改
 
-- [ ] **Step 3: 替换 banner**
+- [x] **Step 3: 替换 banner**
 
 ```powershell
 Set-Content -Path D:\Code\fzshuai-weblog\fzshuai-admin\src\main\resources\banner.txt -Value 'Fzshuai-Weblog 4.0.0 (based on RuoYi-Vue-Plus 6.1.0)' -Encoding UTF8
 ```
 
-- [ ] **Step 4: 提交**
+- [x] **Step 4: 提交**
 
 ```powershell
 git add -A
@@ -278,7 +278,7 @@ git commit -m "feat: 启动类与品牌配置改为 Fzshuai-Weblog"
 
 **Files:** 无新增；修复编译错误涉及的文件
 
-- [ ] **Step 1: 全量构建**
+- [x] **Step 1: 全量构建**
 
 ```powershell
 cd D:\Code\fzshuai-weblog
@@ -289,11 +289,11 @@ mvn clean install -DskipTests -T 1C
 
 Expected: `BUILD SUCCESS`。首次构建需从华为云仓库下载 Boot 4.1.2 等依赖，网络受限时按沙箱提示申请放行。
 
-- [ ] **Step 2: 修复编译问题（如有）并重跑**
+- [x] **Step 2: 修复编译问题（如有）并重跑**
 
 常见问题：注解处理器顺序（lombok + mapstruct-plus）、模块依赖缺失、Windows 路径长度。逐个修复后重跑 Step 1 直至 `BUILD SUCCESS`。
 
-- [ ] **Step 3: 提交修复**
+- [x] **Step 3: 提交修复**
 
 ```powershell
 git add -A
@@ -308,7 +308,7 @@ git commit -m "fix: 修复 JDK21/Boot4 编译问题"
 - Modify: `fzshuai-admin/src/main/resources/application-dev.yml`
 - Create: 数据库 `fzshuai_blog_4x`（导入官方 4 个 SQL）
 
-- [ ] **Step 1: 创建数据库并导入基线 SQL**
+- [x] **Step 1: 创建数据库并导入基线 SQL**
 
 ```powershell
 $mysql = 'D:\Environment\MySQL\MySQL Server 8.0\bin\mysql.exe'
@@ -322,7 +322,7 @@ $mysql = 'D:\Environment\MySQL\MySQL Server 8.0\bin\mysql.exe'
 按提示输入本地 MySQL root 密码；如密码含特殊字符，改用 Navicat/DataGrip 执行同序脚本。
 Expected: 无 ERROR；`SHOW TABLES` 可见 `sys_*`、`sj_*`、AI 与工作流相关表。
 
-- [ ] **Step 2: 配置本地连接**
+- [x] **Step 2: 配置本地连接**
 
 修改 `fzshuai-admin/src/main/resources/application-dev.yml`：
 
@@ -331,7 +331,7 @@ Expected: 无 ERROR；`SHOW TABLES` 可见 `sys_*`、`sj_*`、AI 与工作流相
 - `spring.data.redis.host` -> `127.0.0.1`，`port` -> `6379`
 - 未启用组件（RabbitMQ/ES/MinIO/AI key）保持官方默认关闭或占位值，以启动不报错为准
 
-- [ ] **Step 3: 启动后端**
+- [x] **Step 3: 启动后端**
 
 ```powershell
 mvn -pl fzshuai-admin -am spring-boot:run
@@ -339,12 +339,12 @@ mvn -pl fzshuai-admin -am spring-boot:run
 
 Expected: 日志出现 `Started FzshuaiWeblogApplication`，无 ERROR。
 
-- [ ] **Step 4: 登录冒烟**
+- [x] **Step 4: 登录冒烟**
 
 浏览器访问 `http://localhost:8080`，使用 `admin / admin123` 登录。
 Expected: 登录成功，进入首页，系统管理 -> 用户管理可正常查询。
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```powershell
 git add -A
@@ -357,14 +357,14 @@ git commit -m "feat: 本地环境配置与数据库基线导入"
 - Modify: `fzshuai-extend/fzshuai-snailjob-server/src/main/resources/application*.yml`
 - Modify: `fzshuai-job` 相关客户端配置（如需）
 
-- [ ] **Step 1: 配置 SnailJob server**
+- [x] **Step 1: 配置 SnailJob server**
 
 修改 `fzshuai-extend/fzshuai-snailjob-server/src/main/resources/application-dev.yml`：
 
 - 数据库 -> `fzshuai_blog_4x`（`sj_*` 表已由 ry_job.sql 导入）
 - `server.port` -> `8800`（确认本地未占用）
 
-- [ ] **Step 2: 启动 SnailJob server**
+- [x] **Step 2: 启动 SnailJob server**
 
 ```powershell
 mvn -pl fzshuai-extend/fzshuai-snailjob-server -am spring-boot:run
@@ -372,12 +372,12 @@ mvn -pl fzshuai-extend/fzshuai-snailjob-server -am spring-boot:run
 
 Expected: 日志 `Started ...SnailJobServer`；`http://localhost:8800` 可访问控制台。
 
-- [ ] **Step 3: 验证客户端注册**
+- [x] **Step 3: 验证客户端注册**
 
 重启 fzshuai-admin，观察日志中 SnailJob 客户端注册成功、无连接拒绝。
 Expected: 控制台可见应用分组与内置 demo 任务。
 
-- [ ] **Step 4: 提交**
+- [x] **Step 4: 提交**
 
 ```powershell
 git add -A
@@ -388,17 +388,17 @@ git commit -m "feat: 接入 SnailJob 调度服务"
 
 **Files:** 无代码变更（配置开关验证）
 
-- [ ] **Step 1: 无 AI key 启动验证**
+- [x] **Step 1: 无 AI key 启动验证**
 
 保持 AI 相关配置为空/关闭，启动后端。
 Expected: 应用正常启动，AI 模块不报致命错误（允许告警）。
 
-- [ ] **Step 2: 工作流模块启动验证**
+- [x] **Step 2: 工作流模块启动验证**
 
 确认工作流相关表已导入（ry_workflow.sql），启动后访问工作流相关接口/页面无 500。
 Expected: 模块可用或按开关降级。
 
-- [ ] **Step 3: 提交（如有配置调整）**
+- [x] **Step 3: 提交（如有配置调整）**
 
 ```powershell
 git add -A
@@ -409,7 +409,7 @@ git commit -m "chore: AI/工作流模块本地开关配置"
 
 **Files:** 无
 
-- [ ] **Step 1: 执行验收清单**
+- [x] **Step 1: 执行验收清单**
 
 全部满足：
 
@@ -419,7 +419,7 @@ git commit -m "chore: AI/工作流模块本地开关配置"
 - SnailJob 控制台可访问且任务可见
 - AI/工作流模块启动不报致命错误
 
-- [ ] **Step 2: 打里程碑 tag**
+- [x] **Step 2: 打里程碑 tag**
 
 ```powershell
 git tag v4.0.0-M1
@@ -616,6 +616,76 @@ clone 需网络，按沙箱提示授权。
 
 ---
 
+## 执行记录
+
+### A 阶段（M0-M1，已完成）
+
+| Task | 状态 | 提交/证据 | 验收结论 |
+|---|---|---|---|
+| A0 | ✅ | `0948df9` | Redis 已升级至 7.4.11（6379 实测）；4.X 分支建立；3.X 备份位于 `D:\tmp\fzshuai-3x-backup` |
+| A1 | ✅ | `8106824` | 6.1.0 骨架导入并提交快照 |
+| A2 | ✅ | `f099412` | 包名统一 `top.fzshuai`，业务代码无 `org.dromara` 残留 |
+| A3 | ✅ | `34477f0` | 模块坐标统一 `fzshuai-*`，根 pom 版本 4.0.0 |
+| A4 | ✅ | `e5da8a2` | 启动类 `FzshuaiWeblogApplication`，品牌配置完成 |
+| A5 | ✅ | `eb7806d` | `mvn clean install -DskipTests` BUILD SUCCESS |
+| A6 | ✅ | `b024c0b` | 基线库导入，admin/admin123 登录成功 |
+| A7 | ✅ | `95efa9c` | SnailJob 客户端接入；server 未常驻时客户端注册为 UNAVAILABLE 属预期 |
+| A8 | ✅ | — | 无 AI key 启动无致命错误，工作流模块随应用启动正常（B5-B8 多次启动验证） |
+| A9 | ✅ | tag `v4.0.0-M1` | M1 出口达成 |
+
+### B 阶段（M2，已完成）
+
+| Task | 提交 | 验收结论 |
+|---|---|---|
+| B1 | `ae51e1e` | blog 模块骨架编译通过 |
+| B2 | `71510e1`、`0607cf5` | 14 实体 + BO/VO 编译通过；7 个 DTO/VO 补齐 `@AutoMapper` |
+| B3 | `20af6cb` | 启动无 mapper 绑定错误 |
+| B4 | `ea4852d` | `ArticleServiceImplTest` 3/3 全绿（直连本地测试库） |
+| B5 | `a133af4`、`653af71`、`7606b0e` | 12 个 Controller 迁移，7 个公开接口 HTTP 200；修正照片/分类权限标识；类注释 `@date`→`@since` |
+| B6 | `2c05830` | admin 可见 `/blog` + 12 子菜单；文章 5 个按钮 perms 齐全；角色菜单树半选语义正常 |
+| B7 | `7e76613` | 测试数据脚本连跑两次 RC=0、各表计数一致（幂等） |
+| B8 | `5a66fcb`、`5b3889a` 等 | 验收脚本 30/30 通过（未登录 401、登录、10 个管理端列表、配置、关于我、文章/分类 CRUD、评论审核、导出）；tag `v4.0.0-M2` |
+
+**B 阶段修复记录：**
+
+- `653af71`：`PhotoController` 权限 `photo:photo:edit`→`blog:photo:edit`，`CategoryController.add` 恢复 `blog:category:add`。
+- `0607cf5`：7 个 DTO/VO 补 `@AutoMapper`，修复转换缺失。
+- `5a66fcb`：说说图片非数字按 URL 处理；`CommentMapper.xml` 的 `web_site` 映射为 null（6.1.0 基线无此列）。
+- `5b3889a`：`ArticleTag.delFlag` 去掉 `@TableLogic`，改用物理删除，避免复合主键重新绑定冲突。
+
+**遗留与说明：**
+
+- MinIO 未运行，OSS 图片上传未本地实测（文章 Markdown 增删改已验证）。
+- SnailJob server 未常驻，应用日志 `JobExecutorRegistrar UNAVAILABLE` 属预期噪音。
+- 正式集成/契约测试规划在 D1（`docs/api-contract.md` + `BlogApiContractTest`）。
+
+### C 阶段（M3，已完成）
+
+| Task | 状态 | 提交 | 验收结论 |
+|---|---|---|---|
+| C1 | ✅ | `874a5c9`（admin-ui 4.X） | plus-ui 6.X-Vue 骨架导入；`npm install --legacy-peer-deps` 成功（356 包）；`npm run dev` 登录页 200，`/dev-api/auth/code` 经代理返回验证码 |
+| C2 | ✅ | `6b85b9e`（admin-ui）、`3f8e384`（后端 SQL） | 站点标题/logo/登录页/注册页/首页/导航栏品牌化为 Fzshuai-Weblog；移除 RuoYiGit/RuoYiDoc；替换 logo/favicon；admin 昵称改为 fzshuai；登录页截图验收通过；`npm run build:prod` 成功 |
+| C3 | ✅ | `3ddf214`（admin-ui） | 18 个官方页面（system/monitor/tool）无控制台/接口错误；公告新增-查询-删除闭环通过；`/v3/api-docs` 与 `/swagger-ui/index.html` 返回 200 |
+| C4 | ✅ | `f9983bb`、`2c17f79`（admin-ui）；`1a6696a`、`9833bbe`（后端） | 12 模块 API/页面 + 发布文章页（隐藏菜单 2063）+ 字典 `article_type`/`article_status`；Playwright 冒烟 24/24（13 路由、分类/标签/友链/说说/页面 CRUD、评论/留言审核、相册→照片上传/批删、发布文章、网站配置、关于我）；`vue-tsc`/`oxlint`/`oxfmt`/`build:prod` 全部通过 |
+| C5 | ✅ | 无代码改动（页面已用 `v-hasPermi`，路由由后端菜单驱动） | 权限对账：页面 perms ⊆ 菜单 SQL = Controller `@SaCheckPermission`；Playwright 13/13（普通角色仅见 文章/分类/标签 且按钮按 perms 隐藏、未授权路由 404、发布文章隐藏菜单可访问、接口鉴权 403/200、admin 全量菜单且隐藏菜单不显示）；夹具 `logs/pw/c5-fixture.sql`，验证 `logs/c5-verify-run5.log` |
+| C6 | ✅ | `git tag v4.0.0-M3`（admin-ui `2c17f79`） | `npm run build:prod` 成功；Nginx 1.28 托管 `dist`（SPA 回退、gzip_static、`/prod-api/` 反代 8080）可访问；Playwright 对生产包冒烟 29/29（登录、13 路由、5 个 CRUD、评论/留言审核、相册→照片、发布文章、网站配置、关于我、SSE 消息通道），Nginx 无 4xx/5xx；脚本 `logs/c6-verify.ps1`，日志 `logs/c6-verify-run4.log` |
+
+**C 阶段修复记录（冒烟中发现）：**
+
+- `f9983bb`：发布页设置弹窗改用 `showDialog`，避免 `resetForm` 清空已输入的标题/正文；相册封面去掉 `@click.stop`，点击卡片可进入照片页。
+- `2c17f79`：`ImageUpload` 对非 ossId 字符串按 URL 回显（兼容 3.X 网站配置头像等 URL 值）；`uploadOss` 关闭前端重复提交守卫（`FormData` 序列化后无法区分，多文件并发上传被误拦）。
+- `9833bbe`：留言 `auditMessage` 原写 `"Y"/"N"`，与 `BlogConstant.YES/NO`（1/0）及列表 MapStruct `Integer` 转换冲突导致 500，统一为 `String.valueOf(YES/NO)`；查询条件同步转为字符串。
+- 冒烟脚本：`logs/c4-verify.ps1`（启动 S3 mock + 后端 + Vite 后执行 `logs/pw/c4-verify.mjs`），最近一轮 `logs/c4-verify-run4.log` PASS=24 FAIL=0。
+
+**C 阶段遗留与说明：**
+
+- 本机无 MinIO，OSS 上传通过零依赖 S3 mock（`logs/s3mock/server.mjs`，`127.0.0.1:9000`）验证；真实 MinIO 联调留到 D2/D3。
+- 3.X 旧库 `blog_message.is_review` 可能存在 `'Y'/'N'` 历史值，升级时需归一化为 `'1'/'0'`（D3 部署文档补充 `UPDATE` 语句）。
+- 网站配置头像/收款码在 3.X 为 URL 语义，4.X 界面可回显；重新上传后存 ossId（`@Translation` 翻译为 URL）。
+- 角色需分配隐藏菜单「发布文章」(2063) 才能从文章列表进入发布页；C5 验证用的「博客编辑」角色/用户为临时夹具，运行后已清理。
+
+---
+
 ## 设计文档覆盖映射（自审用）
 
 | 设计文档章节 | 对应任务 |
@@ -635,7 +705,7 @@ clone 需网络，按沙箱提示授权。
 ## 偏差与说明
 
 1. **Testcontainers -> 本地测试库**：本机无 Docker，B 阶段集成测试直连本地 MySQL 测试库（`fzshuai_blog_4x_test`），设计文档第 10 节已同步修订。
-2. **Redis 版本前置**：本地 Redis 3.2 不满足 6.1.0 要求（Redis >= 6），A0 增加强制升级步骤。
+2. **Redis 版本前置**：本地 Redis 3.2 不满足 6.1.0 要求（Redis >= 6），A0 增加强制升级步骤（已升级至 7.4.11）。
 3. **git 已恢复**：三个仓库均已从 Gitee 重新 clone，分支与历史完整，可直接操作。
 
 ## 自审记录
