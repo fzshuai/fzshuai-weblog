@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import top.fzshuai.common.translation.annotation.Translation;
 import top.fzshuai.common.translation.constant.TransConstant;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -46,7 +46,7 @@ public class ArticlePreviewDto {
     /**
      * 发表时间
      */
-    private Date createTime;
+    private LocalDateTime createTime;
 
     /**
      * 文章分类id

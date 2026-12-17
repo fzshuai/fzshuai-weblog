@@ -1,5 +1,7 @@
 package top.fzshuai.blog.constant;
 
+import java.time.Duration;
+
 /**
  * 博客模块常量
  *
@@ -75,5 +77,14 @@ public interface BlogConstant {
 
     /** 逻辑未删除标记 */
     Boolean FALSE = false;
+
+    /** 前台注册验证码缓存 key 前缀 */
+    String USER_CODE_KEY = "code:";
+
+    /** 前台注册验证码有效期 */
+    Duration CODE_EXPIRE_TIME = Duration.ofMinutes(15);
+
+    /** 前台用户默认头像 */
+    String DEFAULT_AVATAR = "https://gitee.com/fu-zhanshuai/markdown_image/raw/master/imgs/202308201831628.jpg";
 
 }

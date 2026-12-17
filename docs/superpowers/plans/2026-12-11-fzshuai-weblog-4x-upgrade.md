@@ -684,6 +684,16 @@ clone 需网络，按沙箱提示授权。
 - 网站配置头像/收款码在 3.X 为 URL 语义，4.X 界面可回显；重新上传后存 ossId（`@Translation` 翻译为 URL）。
 - 角色需分配隐藏菜单「发布文章」(2063) 才能从文章列表进入发布页；C5 验证用的「博客编辑」角色/用户为临时夹具，运行后已清理。
 
+### D 阶段（M4，进行中）
+
+| Task | 状态 | 提交 | 验收结论 |
+|---|---|---|---|
+| D1 | ✅ | 本次提交 | 盘点 3.X 前台 38 处调用，冻结 20 条契约；补齐 `/blogLogin`、`/blogLogout`、`/blogRegister/code`、`/blogRegister`、`/system/social/binding/{source}`、`/system/social/blog/callback`、`/system/user/info` 7 条账号接口；为 3.X 写错的 5 条路径加别名；`BlogApiContractTest` 4/4 通过（映射核对、逐行响应结构、回调尾斜杠、Long/日期序列化） |
+
+**D 阶段遗留与说明：**
+
+- 3.X 前台 `/api/logout`、`/api/users/*`、`/api/voice`、说说点赞、头像上传在 3.X 后端即不存在或语义不同，无法零改动兼容，见 `docs/api-contract.md` 第 4 节，D2 评估是否改前台。
+
 ---
 
 ## 设计文档覆盖映射（自审用）
@@ -720,5 +730,4 @@ clone 需网络，按沙箱提示授权。
 
 1. **Subagent-Driven（推荐）**：每个 Task 派发独立子代理，任务间评审，快速迭代。
 2. **Inline Execution**：在本会话按批次执行，检查点评审。
-
 

@@ -6,7 +6,7 @@ import top.fzshuai.blog.domain.Article;
 import lombok.Data;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 归档文章
@@ -33,6 +33,6 @@ public class ArchiveVo implements Serializable {
     /**
      * 发表时间
      */
-    private Date createTime;
+    private LocalDateTime createTime;
 
 }
