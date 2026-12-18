@@ -389,7 +389,7 @@ class BlogApiContractTest {
             }
             case 30 -> {
                 FrontPhotoDto value = sample(FrontPhotoDto.class);
-                when(photoService.queryPhotoByAlbumId(any(), any())).thenReturn(value);
+                when(photoService.queryPhotoByAlbumId(any())).thenReturn(value);
                 yield value;
             }
             case 31, 32 -> {

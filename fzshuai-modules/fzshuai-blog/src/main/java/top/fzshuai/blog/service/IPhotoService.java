@@ -25,7 +25,7 @@ public interface IPhotoService {
      * @param albumId 相册id
      * @return {@link List<FrontPhotoDto>} 照片列表
      */
-    FrontPhotoDto queryPhotoByAlbumId(Long albumId, PageQuery pageQuery);
+    FrontPhotoDto queryPhotoByAlbumId(Long albumId);
 
     /**
      * 查询照片

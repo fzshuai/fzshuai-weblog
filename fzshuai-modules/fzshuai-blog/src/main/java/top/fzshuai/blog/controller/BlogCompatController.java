@@ -15,7 +15,6 @@ import top.fzshuai.blog.service.IArticleService;
 import top.fzshuai.blog.service.ICommentService;
 import top.fzshuai.blog.service.IPhotoService;
 import top.fzshuai.common.core.domain.R;
-import top.fzshuai.common.mybatis.core.page.PageQuery;
 
 import java.util.List;
 
@@ -57,8 +56,8 @@ public class BlogCompatController {
      */
     @SaIgnore
     @GetMapping("/blog/albums/{albumId}/photos")
-    public R<FrontPhotoDto> listPhotos(@PathVariable("albumId") Long albumId, PageQuery pageQuery) {
-        return R.ok(photoService.queryPhotoByAlbumId(albumId, pageQuery));
+    public R<FrontPhotoDto> listPhotos(@PathVariable("albumId") Long albumId) {
+        return R.ok(photoService.queryPhotoByAlbumId(albumId));
     }
 
     /**

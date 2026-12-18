@@ -50,8 +50,8 @@ public class PhotoController extends BaseController {
      */
     @SaIgnore
     @GetMapping("/albums/{albumId}/photos")
-    public R<FrontPhotoDto> listPhotosByAlbumId(@PathVariable("albumId") Long albumId, PageQuery pageQuery) {
-        return R.ok(photoService.queryPhotoByAlbumId(albumId, pageQuery));
+    public R<FrontPhotoDto> listPhotosByAlbumId(@PathVariable("albumId") Long albumId) {
+        return R.ok(photoService.queryPhotoByAlbumId(albumId));
     }
 
     /**

@@ -14,6 +14,7 @@ import top.fzshuai.blog.domain.vo.PhotoVo;
 import top.fzshuai.blog.mapper.AlbumMapper;
 import top.fzshuai.blog.mapper.PhotoMapper;
 import top.fzshuai.blog.service.IPhotoService;
+import top.fzshuai.blog.utils.BlogPageUtils;
 import top.fzshuai.common.mybatis.core.page.PageQuery;
 import top.fzshuai.common.core.domain.PageResult;
 import top.fzshuai.common.core.exception.base.BaseException;
@@ -43,7 +44,7 @@ public class PhotoServiceImpl implements IPhotoService {
     private final AlbumMapper albumMapper;
 
     @Override
-    public FrontPhotoDto queryPhotoByAlbumId(Long albumId, PageQuery pageQuery) {
+    public FrontPhotoDto queryPhotoByAlbumId(Long albumId) {
         // 查询相册信息
         Album album = albumMapper.selectOne(new LambdaQueryWrapper<Album>()
             .eq(Album::getAlbumId, albumId)
@@ -52,7 +53,7 @@ public class PhotoServiceImpl implements IPhotoService {
         if (Objects.isNull(album)) {
             throw new BaseException("相册不存在");
         }
-        List<String> photolist = baseMapper.selectPhotoUrlListByAlbumId(albumId, pageQuery.getPageNum(), pageQuery.getPageSize());
+        List<String> photolist = baseMapper.selectPhotoUrlListByAlbumId(albumId, BlogPageUtils.getLimitCurrent(), BlogPageUtils.getSize());
         FrontPhotoDto frontPhotoDto = FrontPhotoDto.builder()
             .photoAlbumCover(album.getAlbumCover())
             .photoAlbumName(album.getAlbumName())
