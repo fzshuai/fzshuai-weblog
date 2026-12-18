@@ -125,7 +125,6 @@ fzshuai-weblog
 | <img src="images/links.png" style="zoom: 33%;" /> | <img src="images/message.png" style="zoom: 33%;" /> |
 | 友链 | 留言 |
 | <img src="images/about.png" style="zoom: 33%;" /> | <img src="images/archive.png" style="zoom: 33%;" /> |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 关于 | 归档 |
 | <img src="images/mobile.png" width="200" /> |                                                              |
 | 移动端首页 |                                                              |
