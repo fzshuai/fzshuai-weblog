@@ -94,31 +94,19 @@ fzshuai-weblog
 5. 生产部署：前后台 UI 均执行 `npm run build`，`dist` 交由 Nginx 托管，`/prod-api/` 反向代理到后端 8080（配置参考 `script/docker/nginx/conf/nginx.conf`）
 6. 文件上传：`sys_oss_config` 默认指向 MinIO（`127.0.0.1:9000`），部署时改为实际的 S3/MinIO 配置
 
-## 4.X 升级说明
-
-- 基线：RuoYi-Vue-Plus 6.1.0（Spring Boot 4.1、JDK 21、Sa-Token、MyBatis-Plus、SnailJob、Warm-Flow）
-- 品牌：启动类 `FzshuaiWeblogApplication`，包名 `top.fzshuai`，坐标 `fzshuai-*`，站点 / 登录页品牌为 Fzshuai-Weblog
-- 博客模块：14 张表、12 个 Controller 从 3.X 移植，菜单与按钮权限见 `script/sql/fzshuai_blog_menu.sql`，新增隐藏菜单「发布文章」（`/blog/publish`）
-- 前台 UI：由 Vue 2 + Vuetify 2 迁移到 Vue 3 + Vite + Vuetify 3，首页默认幕布与前台接口契约保持 3.X 使用习惯
-- 后台 UI：基于 plus-ui 6.X 重写 12 个博客页面（src/views/blog），文章编辑器使用 md-editor-v3
-- 3.X 数据升级注意：`blog_message.is_review` 的 `Y/N` 需归一化为 `1/0`（与 4.X 审核状态一致）；网站配置头像 / 收款码可沿用 URL 值，重新上传后存 OSS ID
-- 升级计划与执行记录：`docs/superpowers/plans/2026-12-11-fzshuai-weblog-4x-upgrade.md`
-
 ## 参照文档
 
 - RuoYi-Vue-Plus 官方文档：[plus-doc](https://plus-doc.dromara.org)（国内加速 [plus-doc.top](https://plus-doc.top)）
-- 4.X 升级计划与执行记录：`docs/superpowers/plans/2026-12-11-fzshuai-weblog-4x-upgrade.md`
 
 ## 整体架构
 
-![整体架构图](https://oss.fzshuai.top/blog/2024/04/09/aa0056d9a61340de88792c3922e2bd23.png)
+![整体架构图](images/architecture.png)
 
-（架构图绘制于 3.X，4.X 以 Spring Boot 4 + SnailJob 基座为准，消息队列与任务调度组件已调整）
+（图源：[RuoYi-Vue-Plus 6.X 官方文档](https://plus-doc.dromara.org/#/6.X/ruoyi-vue-plus/framework/architecture_diagram.md)）
 
 ## 加群与捐献
 
 后续更新...
-
 
 ## 捐献作者
 
@@ -127,11 +115,7 @@ fzshuai-weblog
 | <img src="https://oss.fzshuai.top/blog/2024/04/27/3687f8a2ab0242c892b5c8bf9e0be80d.jpg" style="zoom: 25%;" /> | <img src="https://oss.fzshuai.top/blog/2024/04/27/69cbdd936b92492c8dddec3c40870de9.jpg" style="zoom: 25%;" /> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 
-
-
 ## 演示图例
-
-（4.X 前台运行截图，图片位于 `images/` 目录）
 
 | <img src="images/home.png" style="zoom: 33%;" /> | <img src="images/article.png" style="zoom: 33%;" /> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -140,10 +124,11 @@ fzshuai-weblog
 | 相册 | 说说 |
 | <img src="images/links.png" style="zoom: 33%;" /> | <img src="images/message.png" style="zoom: 33%;" /> |
 | 友链 | 留言 |
-| <img src="images/about.png" style="zoom: 33%;" /> |                                                              |
-| 关于 |                                                              |
-| <img src="images/dark.png" style="zoom: 33%;" /> | <img src="images/mobile.png" width="200" /> |
-| 深色模式（归档） | 移动端首页 |
+| <img src="images/about.png" style="zoom: 33%;" /> | <img src="images/archive.png" style="zoom: 33%;" /> |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| 关于 | 归档 |
+| <img src="images/mobile.png" width="200" /> |                                                              |
+| 移动端首页 |                                                              |
 
 ## 特别鸣谢
 
