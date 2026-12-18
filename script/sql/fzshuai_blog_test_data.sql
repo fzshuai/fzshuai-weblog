@@ -49,7 +49,7 @@ INSERT INTO blog_tag (tag_id, tag_name, create_dept, create_by, create_time, upd
 INSERT INTO blog_tag (tag_id, tag_name, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1012, '工具', 1761000000000000103, 1761100000000000001, '2026-01-22 09:30:00', null, null, '0');
 
 -- 文章 20 篇（Markdown，覆盖原创/转载/翻译/置顶/草稿/私密）
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, 1761100000000000001, 1001, 'https://picsum.photos/seed/cover-1001/800/450', 'Spring Boot 3 整合 MyBatis-Plus 实战', '## Spring Boot 3 整合 MyBatis-Plus 实战
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, 1761100000000000001, 1001, '', 'Spring Boot 3 整合 MyBatis-Plus 实战', '## Spring Boot 3 整合 MyBatis-Plus 实战
 
 这是第 1 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -90,7 +90,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 1, 0, 1, 1991, 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, 1761100000000000001, 1001, 'https://picsum.photos/seed/cover-1002/800/450', 'RuoYi-Vue-Plus 6.1.0 升级踩坑记', '## RuoYi-Vue-Plus 6.1.0 升级踩坑记
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, 1761100000000000001, 1001, '', 'RuoYi-Vue-Plus 6.1.0 升级踩坑记', '## RuoYi-Vue-Plus 6.1.0 升级踩坑记
 
 这是第 2 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -131,7 +131,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 1, 0, 1, 134, 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, 1001, 1003, 'https://picsum.photos/seed/cover-1003/800/450', 'MySQL 8 索引优化实践', '## MySQL 8 索引优化实践
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, 1001, 1003, '', 'MySQL 8 索引优化实践', '## MySQL 8 索引优化实践
 
 这是第 3 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -172,7 +172,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 3330, 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, 1002, 1001, 'https://picsum.photos/seed/cover-1004/800/450', 'Redis 缓存穿透与雪崩解决方案', '## Redis 缓存穿透与雪崩解决方案
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, 1002, 1001, '', 'Redis 缓存穿透与雪崩解决方案', '## Redis 缓存穿透与雪崩解决方案
 
 这是第 4 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -213,7 +213,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 4752, 1761000000000000103, 1761100000000000001, '2026-01-14 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, 1761100000000000001, 1004, 'https://picsum.photos/seed/cover-1005/800/450', 'Docker Compose 部署个人博客', '## Docker Compose 部署个人博客
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, 1761100000000000001, 1004, '', 'Docker Compose 部署个人博客', '## Docker Compose 部署个人博客
 
 这是第 5 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -254,7 +254,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 4449, 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, 1003, 1002, 'https://picsum.photos/seed/cover-1006/800/450', 'Vue 3 组合式 API 入门', '## Vue 3 组合式 API 入门
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, 1003, 1002, '', 'Vue 3 组合式 API 入门', '## Vue 3 组合式 API 入门
 
 这是第 6 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -295,7 +295,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 2, 'https://cn.vuejs.org/guide/extras/composition-api-faq.html', 0, 0, 1, 498, 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, 1003, 1002, 'https://picsum.photos/seed/cover-1007/800/450', 'TypeScript 类型体操小结', '## TypeScript 类型体操小结
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, 1003, 1002, '', 'TypeScript 类型体操小结', '## TypeScript 类型体操小结
 
 这是第 7 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -336,7 +336,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 2, 'https://www.typescriptlang.org/docs/handbook/2/types-from-types.html', 0, 0, 1, 5171, 1761000000000000103, 1761100000000000001, '2026-01-17 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, 1004, 1004, 'https://picsum.photos/seed/cover-1008/800/450', 'Linux 常用命令清单', '## Linux 常用命令清单
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, 1004, 1004, '', 'Linux 常用命令清单', '## Linux 常用命令清单
 
 这是第 8 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -377,7 +377,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 817, 1761000000000000103, 1761100000000000001, '2026-01-18 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1009, 1001, 1001, 'https://picsum.photos/seed/cover-1009/800/450', '算法学习：二分查找详解', '## 算法学习：二分查找详解
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1009, 1001, 1001, '', '算法学习：二分查找详解', '## 算法学习：二分查找详解
 
 这是第 9 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -418,7 +418,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 1537, 1761000000000000103, 1761100000000000001, '2026-01-19 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1010, 1002, 1001, 'https://picsum.photos/seed/cover-1010/800/450', '设计模式之策略模式', '## 设计模式之策略模式
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1010, 1002, 1001, '', '设计模式之策略模式', '## 设计模式之策略模式
 
 这是第 10 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -459,7 +459,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 4181, 1761000000000000103, 1761100000000000001, '2026-01-20 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1011, 1005, 1005, 'https://picsum.photos/seed/cover-1011/800/450', '生活中的时间管理', '## 生活中的时间管理
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1011, 1005, 1005, '', '生活中的时间管理', '## 生活中的时间管理
 
 这是第 11 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -500,7 +500,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 190, 1761000000000000103, 1761100000000000001, '2026-01-21 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1012, 1005, 1006, 'https://picsum.photos/seed/cover-1012/800/450', '《人月神话》读书笔记', '## 《人月神话》读书笔记
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1012, 1005, 1006, '', '《人月神话》读书笔记', '## 《人月神话》读书笔记
 
 这是第 12 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -541,7 +541,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 389, 1761000000000000103, 1761100000000000001, '2026-01-22 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1013, 1761100000000000001, 1001, 'https://picsum.photos/seed/cover-1013/800/450', '未完成的草稿：微服务拆分思考', '## 未完成的草稿：微服务拆分思考
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1013, 1761100000000000001, 1001, '', '未完成的草稿：微服务拆分思考', '## 未完成的草稿：微服务拆分思考
 
 这是第 13 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -582,7 +582,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 3, 383, 1761000000000000103, 1761100000000000001, '2026-01-23 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1014, 1761100000000000001, 1004, 'https://picsum.photos/seed/cover-1014/800/450', '内部备忘：服务器清单', '## 内部备忘：服务器清单
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1014, 1761100000000000001, 1004, '', '内部备忘：服务器清单', '## 内部备忘：服务器清单
 
 这是第 14 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -623,7 +623,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 2, 2196, 1761000000000000103, 1761100000000000001, '2026-01-24 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1015, 1001, 1001, 'https://picsum.photos/seed/cover-1015/800/450', '团队协作中的 Git 规范', '## 团队协作中的 Git 规范
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1015, 1001, 1001, '', '团队协作中的 Git 规范', '## 团队协作中的 Git 规范
 
 这是第 15 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -664,7 +664,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 2541, 1761000000000000103, 1761100000000000001, '2026-01-25 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1016, 1004, 1004, 'https://picsum.photos/seed/cover-1016/800/450', 'Nginx 反向代理配置指南', '## Nginx 反向代理配置指南
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1016, 1004, 1004, '', 'Nginx 反向代理配置指南', '## Nginx 反向代理配置指南
 
 这是第 16 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -705,7 +705,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 1637, 1761000000000000103, 1761100000000000001, '2026-01-26 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1017, 1002, 1001, 'https://picsum.photos/seed/cover-1017/800/450', '消息队列选型对比', '## 消息队列选型对比
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1017, 1002, 1001, '', '消息队列选型对比', '## 消息队列选型对比
 
 这是第 17 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -746,7 +746,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 3724, 1761000000000000103, 1761100000000000001, '2026-01-27 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1018, 1003, 1002, 'https://picsum.photos/seed/cover-1018/800/450', '单元测试最佳实践', '## 单元测试最佳实践
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1018, 1003, 1002, '', '单元测试最佳实践', '## 单元测试最佳实践
 
 这是第 18 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -787,7 +787,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 1, null, 0, 0, 1, 4733, 1761000000000000103, 1761100000000000001, '2026-01-28 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1019, 1005, 1006, 'https://picsum.photos/seed/cover-1019/800/450', '翻译：Clean Code 读书摘要', '## 翻译：Clean Code 读书摘要
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1019, 1005, 1006, '', '翻译：Clean Code 读书摘要', '## 翻译：Clean Code 读书摘要
 
 这是第 19 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -828,7 +828,7 @@ public class ArticleServiceImpl implements IArticleService {
 
 以上内容为测试数据，欢迎在评论区留言交流。
 ', 3, 'https://www.oreilly.com/library/view/clean-code/9780136083238/', 0, 0, 1, 3932, 1761000000000000103, 1761100000000000001, '2026-01-29 09:30:00', null, null, '0');
-INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1020, 1004, 1005, 'https://picsum.photos/seed/cover-1020/800/450', '待审核的游记：秋日登山', '## 待审核的游记：秋日登山
+INSERT INTO blog_article (article_id, user_id, category_id, article_cover, article_title, article_content, type, original_url, is_top, is_delete, status, view_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1020, 1004, 1005, '', '待审核的游记：秋日登山', '## 待审核的游记：秋日登山
 
 这是第 20 篇测试文章的正文内容，用于验证 Markdown 渲染与列表展示。
 
@@ -963,62 +963,62 @@ INSERT INTO blog_comment (comment_id, user_id, topic_id, comment_content, reply_
 INSERT INTO blog_comment (comment_id, user_id, topic_id, comment_content, reply_user_id, parent_id, type, is_delete, ip_address, ip_source, state, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1050, 1003, 1010, '已收藏，感谢分享。', null, null, 1, 0, '127.0.0.1', '本地', 3, 1761000000000000103, 1761100000000000001, '2026-01-20 09:30:00', null, null, '0');
 
 -- 留言 15
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, '访客小张', 'https://picsum.photos/seed/avatar-1001/80/80', '博客做得真不错，界面清爽。', '127.0.0.1', '辽宁沈阳', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, '访客小李', 'https://picsum.photos/seed/avatar-1002/80/80', '请问文章支持 Markdown 吗？', '127.0.0.1', '北京朝阳', 4, '1', 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, '访客小王', 'https://picsum.photos/seed/avatar-1003/80/80', '友链已添加，期待互访。', '127.0.0.1', '上海浦东', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, '访客小赵', 'https://picsum.photos/seed/avatar-1004/80/80', '博主更新频率可以再高一点。', '127.0.0.1', '广东深圳', 5, '1', 1761000000000000103, 1761100000000000001, '2026-01-14 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, '访客小刘', 'https://picsum.photos/seed/avatar-1005/80/80', '学习到了，感谢博主。', '127.0.0.1', '浙江杭州', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, '访客小陈', 'https://picsum.photos/seed/avatar-1006/80/80', '网站加载速度很快。', '127.0.0.1', '江苏南京', 4, '1', 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, '访客小杨', 'https://picsum.photos/seed/avatar-1007/80/80', '求教服务器配置。', '127.0.0.1', '四川成都', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-17 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, '访客小周', 'https://picsum.photos/seed/avatar-1008/80/80', '评论区体验很好。', '127.0.0.1', '湖北武汉', 5, '1', 1761000000000000103, 1761100000000000001, '2026-01-18 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1009, '访客小吴', 'https://picsum.photos/seed/avatar-1009/80/80', '已订阅，等待更新。', '127.0.0.1', '陕西西安', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-19 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1010, '访客小郑', 'https://picsum.photos/seed/avatar-1010/80/80', '文章质量很高。', '127.0.0.1', '山东青岛', 4, '1', 1761000000000000103, 1761100000000000001, '2026-01-20 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1011, '待审核访客1', 'https://picsum.photos/seed/avatar-1011/80/80', '这是一条待审核留言。', '127.0.0.1', '天津南开', 3, '0', 1761000000000000103, 1761100000000000001, '2026-01-21 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1012, '待审核访客2', 'https://picsum.photos/seed/avatar-1012/80/80', '申请交换友情链接。', '127.0.0.1', '重庆渝中', 4, '0', 1761000000000000103, 1761100000000000001, '2026-01-22 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1013, '待审核访客3', 'https://picsum.photos/seed/avatar-1013/80/80', '测试留言审核流程。', '127.0.0.1', '湖南长沙', 5, '0', 1761000000000000103, 1761100000000000001, '2026-01-23 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1014, '待审核访客4', 'https://picsum.photos/seed/avatar-1014/80/80', '博客模板可以分享吗？', '127.0.0.1', '河南郑州', 3, '0', 1761000000000000103, 1761100000000000001, '2026-01-24 09:30:00', null, null, '0');
-INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1015, '待审核访客5', 'https://picsum.photos/seed/avatar-1015/80/80', '留个脚印，支持一下。', '127.0.0.1', '河北石家庄', 4, '0', 1761000000000000103, 1761100000000000001, '2026-01-25 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, '访客小张', '', '博客做得真不错，界面清爽。', '127.0.0.1', '辽宁沈阳', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, '访客小李', '', '请问文章支持 Markdown 吗？', '127.0.0.1', '北京朝阳', 4, '1', 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, '访客小王', '', '友链已添加，期待互访。', '127.0.0.1', '上海浦东', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, '访客小赵', '', '博主更新频率可以再高一点。', '127.0.0.1', '广东深圳', 5, '1', 1761000000000000103, 1761100000000000001, '2026-01-14 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, '访客小刘', '', '学习到了，感谢博主。', '127.0.0.1', '浙江杭州', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, '访客小陈', '', '网站加载速度很快。', '127.0.0.1', '江苏南京', 4, '1', 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, '访客小杨', '', '求教服务器配置。', '127.0.0.1', '四川成都', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-17 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, '访客小周', '', '评论区体验很好。', '127.0.0.1', '湖北武汉', 5, '1', 1761000000000000103, 1761100000000000001, '2026-01-18 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1009, '访客小吴', '', '已订阅，等待更新。', '127.0.0.1', '陕西西安', 3, '1', 1761000000000000103, 1761100000000000001, '2026-01-19 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1010, '访客小郑', '', '文章质量很高。', '127.0.0.1', '山东青岛', 4, '1', 1761000000000000103, 1761100000000000001, '2026-01-20 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1011, '待审核访客1', '', '这是一条待审核留言。', '127.0.0.1', '天津南开', 3, '0', 1761000000000000103, 1761100000000000001, '2026-01-21 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1012, '待审核访客2', '', '申请交换友情链接。', '127.0.0.1', '重庆渝中', 4, '0', 1761000000000000103, 1761100000000000001, '2026-01-22 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1013, '待审核访客3', '', '测试留言审核流程。', '127.0.0.1', '湖南长沙', 5, '0', 1761000000000000103, 1761100000000000001, '2026-01-23 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1014, '待审核访客4', '', '博客模板可以分享吗？', '127.0.0.1', '河南郑州', 3, '0', 1761000000000000103, 1761100000000000001, '2026-01-24 09:30:00', null, null, '0');
+INSERT INTO blog_message (message_id, nickname, avatar, message_content, ip_address, ip_source, time, is_review, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1015, '待审核访客5', '', '留个脚印，支持一下。', '127.0.0.1', '河北石家庄', 4, '0', 1761000000000000103, 1761100000000000001, '2026-01-25 09:30:00', null, null, '0');
 
 -- 友链 8 / 说说 8
-INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, '张三的博客', 'https://picsum.photos/seed/link-1001/80/80', 'https://zhangsan.example.com', '专注后端技术分享', 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
-INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, '李四的笔记', 'https://picsum.photos/seed/link-1002/80/80', 'https://lisi.example.com', '记录学习与生活', 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
-INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, '王五的空间', 'https://picsum.photos/seed/link-1003/80/80', 'https://wangwu.example.com', '前端开发与设计', 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
-INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, '赵六的小站', 'https://picsum.photos/seed/link-1004/80/80', 'https://zhaoliu.example.com', '运维与自动化', 1761000000000000103, 1761100000000000001, '2026-01-14 09:30:00', null, null, '0');
-INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, '钱七的专栏', 'https://picsum.photos/seed/link-1005/80/80', 'https://qianqi.example.com', '数据库调优笔记', 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
-INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, '孙八的日志', 'https://picsum.photos/seed/link-1006/80/80', 'https://sunba.example.com', 'Java 源码阅读', 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
-INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, '周九的博客', 'https://picsum.photos/seed/link-1007/80/80', 'https://zhoujiu.example.com', '云计算与架构', 1761000000000000103, 1761100000000000001, '2026-01-17 09:30:00', null, null, '0');
-INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, '吴十的主页', 'https://picsum.photos/seed/link-1008/80/80', 'https://wushi.example.com', '开源项目实践', 1761000000000000103, 1761100000000000001, '2026-01-18 09:30:00', null, null, '0');
-INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, 1761100000000000001, '今天把博客升级到了 4.X，顺手修了几个历史遗留问题。', 'https://picsum.photos/seed/talk-1/600/400,https://picsum.photos/seed/talk-2/600/400', 1, 1, 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
-INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, 1761100000000000001, '周末去爬山，风景不错，拍了几张照片。', 'https://picsum.photos/seed/talk-3/600/400', 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
+INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, '张三的博客', '', 'https://zhangsan.example.com', '专注后端技术分享', 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
+INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, '李四的笔记', '', 'https://lisi.example.com', '记录学习与生活', 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
+INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, '王五的空间', '', 'https://wangwu.example.com', '前端开发与设计', 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
+INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, '赵六的小站', '', 'https://zhaoliu.example.com', '运维与自动化', 1761000000000000103, 1761100000000000001, '2026-01-14 09:30:00', null, null, '0');
+INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, '钱七的专栏', '', 'https://qianqi.example.com', '数据库调优笔记', 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
+INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, '孙八的日志', '', 'https://sunba.example.com', 'Java 源码阅读', 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
+INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, '周九的博客', '', 'https://zhoujiu.example.com', '云计算与架构', 1761000000000000103, 1761100000000000001, '2026-01-17 09:30:00', null, null, '0');
+INSERT INTO blog_friend_link (friend_link_id, link_name, link_avatar, link_address, link_intro, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, '吴十的主页', '', 'https://wushi.example.com', '开源项目实践', 1761000000000000103, 1761100000000000001, '2026-01-18 09:30:00', null, null, '0');
+INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, 1761100000000000001, '今天把博客升级到了 4.X，顺手修了几个历史遗留问题。', null, 1, 1, 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
+INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, 1761100000000000001, '周末去爬山，风景不错，拍了几张照片。', null, 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
 INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, 1761100000000000001, '读完《人月神话》，对人月神话有了新的理解。', null, 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
 INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, 1761100000000000001, 'Redis 7 的函数功能挺有意思，准备在项目里试用。', null, 1, 1, 1761000000000000103, 1761100000000000001, '2026-01-14 09:30:00', null, null, '0');
-INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, 1761100000000000001, '给博客加了个暗黑模式，眼睛舒服多了。', 'https://picsum.photos/seed/talk-4/600/400', 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
-INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, 1761100000000000001, '今天的日落真好看。', 'https://picsum.photos/seed/talk-5/600/400', 0, 2, 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
+INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, 1761100000000000001, '给博客加了个暗黑模式，眼睛舒服多了。', null, 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
+INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, 1761100000000000001, '今天的日落真好看。', null, 0, 2, 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
 INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, 1761100000000000001, '测试私密说说：仅自己可见。', null, 0, 2, 1761000000000000103, 1761100000000000001, '2026-01-17 09:30:00', null, null, '0');
 INSERT INTO blog_talk (talk_id, user_id, content, images, is_top, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, 1761100000000000001, '换了新键盘，敲代码更有感觉了。', null, 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-18 09:30:00', null, null, '0');
 
 -- 相册 3 / 照片 12
-INSERT INTO blog_album (album_id, album_name, album_desc, album_cover, is_delete, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, '2026 春季出行', '记录春天的脚步', 'https://picsum.photos/seed/album-1/600/400', 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
-INSERT INTO blog_album (album_id, album_name, album_desc, album_cover, is_delete, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, '城市夜景', '霓虹灯下的城市', 'https://picsum.photos/seed/album-2/600/400', 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
-INSERT INTO blog_album (album_id, album_name, album_desc, album_cover, is_delete, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, '私密相册', '仅自己可见的照片', 'https://picsum.photos/seed/album-3/600/400', 0, 2, 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, 1001, '照片 1001-1', '测试照片 1', 'https://picsum.photos/seed/photo-1001/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, 1001, '照片 1001-2', '测试照片 2', 'https://picsum.photos/seed/photo-1002/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, 1001, '照片 1001-3', '测试照片 3', 'https://picsum.photos/seed/photo-1003/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, 1001, '照片 1001-4', '测试照片 4', 'https://picsum.photos/seed/photo-1004/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-14 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, 1002, '照片 1002-1', '测试照片 1', 'https://picsum.photos/seed/photo-1005/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, 1002, '照片 1002-2', '测试照片 2', 'https://picsum.photos/seed/photo-1006/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, 1002, '照片 1002-3', '测试照片 3', 'https://picsum.photos/seed/photo-1007/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-17 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, 1002, '照片 1002-4', '测试照片 4', 'https://picsum.photos/seed/photo-1008/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-18 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1009, 1003, '照片 1003-1', '测试照片 1', 'https://picsum.photos/seed/photo-1009/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-19 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1010, 1003, '照片 1003-2', '测试照片 2', 'https://picsum.photos/seed/photo-1010/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-20 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1011, 1003, '照片 1003-3', '测试照片 3', 'https://picsum.photos/seed/photo-1011/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-21 09:30:00', null, null, '0');
-INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1012, 1003, '照片 1003-4', '测试照片 4', 'https://picsum.photos/seed/photo-1012/800/600', 0, 1761000000000000103, 1761100000000000001, '2026-01-22 09:30:00', null, null, '0');
+INSERT INTO blog_album (album_id, album_name, album_desc, album_cover, is_delete, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, '2026 春季出行', '记录春天的脚步', '', 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
+INSERT INTO blog_album (album_id, album_name, album_desc, album_cover, is_delete, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, '城市夜景', '霓虹灯下的城市', '', 0, 1, 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
+INSERT INTO blog_album (album_id, album_name, album_desc, album_cover, is_delete, status, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, '私密相册', '仅自己可见的照片', '', 0, 2, 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, 1001, '照片 1001-1', '测试照片 1', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, 1001, '照片 1001-2', '测试照片 2', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, 1001, '照片 1001-3', '测试照片 3', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1004, 1001, '照片 1001-4', '测试照片 4', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-14 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1005, 1002, '照片 1002-1', '测试照片 1', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-15 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1006, 1002, '照片 1002-2', '测试照片 2', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-16 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1007, 1002, '照片 1002-3', '测试照片 3', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-17 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1008, 1002, '照片 1002-4', '测试照片 4', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-18 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1009, 1003, '照片 1003-1', '测试照片 1', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-19 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1010, 1003, '照片 1003-2', '测试照片 2', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-20 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1011, 1003, '照片 1003-3', '测试照片 3', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-21 09:30:00', null, null, '0');
+INSERT INTO blog_photo (photo_id, album_id, photo_name, photo_desc, photo_src, is_delete, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1012, 1003, '照片 1003-4', '测试照片 4', '', 0, 1761000000000000103, 1761100000000000001, '2026-01-22 09:30:00', null, null, '0');
 
 -- 页面 3 / 网站配置 1 / 访问统计 1
-INSERT INTO blog_page (page_id, page_name, page_label, page_cover, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, '首页', 'home', 'https://picsum.photos/seed/page-home/800/400', 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
-INSERT INTO blog_page (page_id, page_name, page_label, page_cover, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, '关于我', 'about', 'https://picsum.photos/seed/page-about/800/400', 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
-INSERT INTO blog_page (page_id, page_name, page_label, page_cover, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, '留言板', 'message', 'https://picsum.photos/seed/page-message/800/400', 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
-INSERT INTO blog_website_config (website_config_id, config, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1, '{"alipayQRCode":"","gitee":"https://gitee.com/fzshuai","github":"https://github.com/fzshuai","isChatRoom":0,"isCommentReview":1,"isEmailNotice":0,"isMessageReview":1,"isMusicPlayer":0,"isReward":1,"qq":"156117106","socialLoginList":[],"socialUrlList":[],"touristAvatar":"https://picsum.photos/seed/tourist/100/100","userAvatar":"https://picsum.photos/seed/user/100/100","websiteAuthor":"fzshuai","websiteAvatar":"https://picsum.photos/seed/avatar/200/200","websiteCreateTime":"2023-05-03","websiteIntro":"记录技术与生活","websiteName":"Fzshuai-Weblog","websiteNotice":"欢迎访问 Fzshuai-Weblog","websiteRecordNo":"辽ICP备00000000号","websocketUrl":"","weiXinQRCode":""}', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '0');
+INSERT INTO blog_page (page_id, page_name, page_label, page_cover, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, '首页', 'home', '', 1761000000000000103, 1761100000000000001, '2026-01-11 09:30:00', null, null, '0');
+INSERT INTO blog_page (page_id, page_name, page_label, page_cover, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1002, '关于我', 'about', '', 1761000000000000103, 1761100000000000001, '2026-01-12 09:30:00', null, null, '0');
+INSERT INTO blog_page (page_id, page_name, page_label, page_cover, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1003, '留言板', 'message', '', 1761000000000000103, 1761100000000000001, '2026-01-13 09:30:00', null, null, '0');
+INSERT INTO blog_website_config (website_config_id, config, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1, '{"alipayQRCode":"","gitee":"https://gitee.com/fzshuai","github":"https://github.com/fzshuai","isChatRoom":0,"isCommentReview":1,"isEmailNotice":0,"isMessageReview":1,"isMusicPlayer":0,"isReward":1,"qq":"156117106","socialLoginList":[],"socialUrlList":[],"touristAvatar":"","userAvatar":"","websiteAuthor":"fzshuai","websiteAvatar":"","websiteCreateTime":"2023-05-03","websiteIntro":"记录技术与生活","websiteName":"Fzshuai-Weblog","websiteNotice":"欢迎访问 Fzshuai-Weblog","websiteRecordNo":"辽ICP备00000000号","websocketUrl":"","weiXinQRCode":""}', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '0');
 INSERT INTO blog_unique_view (unique_view_id, views_count, create_dept, create_by, create_time, update_by, update_time, del_flag) VALUES (1001, 10240, 1761000000000000103, 1761100000000000001, sysdate(), null, null, '0');
 
 -- ----------------------------
