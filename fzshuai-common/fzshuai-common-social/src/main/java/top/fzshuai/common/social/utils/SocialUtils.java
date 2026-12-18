@@ -11,6 +11,8 @@ import top.fzshuai.common.core.utils.SpringUtils;
 import top.fzshuai.common.social.config.properties.SocialLoginConfigProperties;
 import top.fzshuai.common.social.config.properties.SocialProperties;
 
+import java.util.Map;
+
 /**
  * 认证授权工具类
  *
@@ -47,7 +49,7 @@ public class SocialUtils {
      * @throws AuthException 授权异常
      */
     public static AuthRequest getAuthRequest(String source, SocialProperties socialProperties) throws AuthException {
-        SocialLoginConfigProperties obj = socialProperties.getType().get(source);
+        SocialLoginConfigProperties obj = getSocialConfig(source, socialProperties);
         if (ObjectUtil.isNull(obj)) {
             throw new AuthException("不支持的第三方登录类型");
         }
@@ -88,5 +90,29 @@ public class SocialUtils {
             case "gitea" -> new AuthGiteaRequest(builder.build(), STATE_CACHE);
             default -> throw new AuthException("未获取到有效的Auth配置");
         };
+    }
+
+    /**
+     * 按平台类型查找配置，键名忽略大小写（如前台传 QQ、配置里写的是 qq）。
+     *
+     * @param source           社交平台类型
+     * @param socialProperties 社交平台配置
+     * @return 对应平台配置，不存在时返回 null
+     */
+    public static SocialLoginConfigProperties getSocialConfig(String source, SocialProperties socialProperties) {
+        Map<String, SocialLoginConfigProperties> types = socialProperties.getType();
+        if (ObjectUtil.isNull(source) || ObjectUtil.isNull(types)) {
+            return null;
+        }
+        SocialLoginConfigProperties config = types.get(source);
+        if (ObjectUtil.isNotNull(config)) {
+            return config;
+        }
+        for (Map.Entry<String, SocialLoginConfigProperties> entry : types.entrySet()) {
+            if (entry.getKey().equalsIgnoreCase(source)) {
+                return entry.getValue();
+            }
+        }
+        return null;
     }
 }

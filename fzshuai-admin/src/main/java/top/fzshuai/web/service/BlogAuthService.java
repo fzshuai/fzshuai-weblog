@@ -120,7 +120,7 @@ public class BlogAuthService {
      * 获取三方平台授权地址
      */
     public String socialBinding(String source) {
-        SocialLoginConfigProperties config = socialProperties.getType().get(source);
+        SocialLoginConfigProperties config = SocialUtils.getSocialConfig(source, socialProperties);
         if (ObjectUtil.isNull(config)) {
             throw new ServiceException(source + "平台账号暂不支持");
         }

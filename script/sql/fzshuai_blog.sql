@@ -309,7 +309,7 @@ VALUES (1679141068434329601, '首页', 'home', '1679140170198962177', 103, 1, '2
 -- ----------------------------
 INSERT INTO `blog_website_config` (`website_config_id`, `config`, `create_dept`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`)
 VALUES (1,
-        '{"alipayQRCode":"1677923605801598977","gitee":"111","github":"111","isChatRoom":0,"isCommentReview":0,"isEmailNotice":0,"isMessageReview":0,"isMusicPlayer":0,"isReward":1,"qq":"111","socialLoginList":[],"socialUrlList":[],"touristAvatar":"1677923546934542337","userAvatar":"1677923536952098817","websiteAuthor":"111","websiteAvatar":"1677923328549715969","websiteCreateTime":"2023-06-12","websiteIntro":"111","websiteName":"111","websiteNotice":"111","websiteRecordNo":"111","websocketUrl":"","weiXinQRCode":"1677923596922257410"}',
+        '{"alipayQRCode":"1677923605801598977","gitee":"111","github":"111","isChatRoom":0,"isCommentReview":0,"isEmailNotice":0,"isMessageReview":0,"isMusicPlayer":0,"isReward":1,"qq":"111","socialLoginList":["qq"],"socialUrlList":[],"touristAvatar":"1677923546934542337","userAvatar":"1677923536952098817","websiteAuthor":"111","websiteAvatar":"1677923328549715969","websiteCreateTime":"2023-06-12","websiteIntro":"111","websiteName":"111","websiteNotice":"111","websiteRecordNo":"111","websocketUrl":"","weiXinQRCode":"1677923596922257410"}',
         103, 1, '2021-08-09 19:37:30', 1, '2023-07-09 14:12:39', '0');
 
 SET FOREIGN_KEY_CHECKS = 1;

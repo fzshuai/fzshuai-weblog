@@ -70,7 +70,7 @@ public class BlogAuthController {
      */
     @GetMapping("/system/social/binding/{source}")
     public R<String> socialBinding(@PathVariable("source") String source) {
-        return R.data(blogAuthService.socialBinding(source));
+        return R.ok(blogAuthService.socialBinding(source));
     }
 
     /**

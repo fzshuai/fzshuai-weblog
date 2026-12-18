@@ -246,6 +246,10 @@ class BlogApiContractTest {
             assertTrue(!body.has("data") || body.get("data").isNull(), row.label() + " data 应为空");
             return;
         }
+        if (row.no() == 25) {
+            assertEquals(sample, body.get("msg").asText(), row.label() + " msg");
+            return;
+        }
         JsonNode data = body.get("data");
         assertNotNull(data, row.label() + " 缺少 data");
         for (String field : row.fields()) {

@@ -42,7 +42,7 @@
 | 22 | GET | `/blogLogout` | 否 | - | `void` | - | 前台自行清 store，后端直接返回成功 |
 | 23 | GET | `/blogRegister/code` | 否 | query: email | `void` | - | 邮件改走 `fzshuai-common-mail`；验证码 Redis 15 分钟（3.X 误用 `Duration.ofMillis(15*60)`，实际 0.9 秒过期） |
 | 24 | POST | `/blogRegister` | 否 | body: username,password,email,code | `void` | - | 校验验证码与用户名唯一；新增 `sys.account.registerUser` 开关校验，与 `/auth/register` 一致 |
-| 25 | GET | `/system/social/binding/{source}` | 否 | path | `String` | - | 三方授权地址；4.X 原生为 `/auth/binding/{source}`，此处沿用 3.X 路径 |
+| 25 | GET | `/system/social/binding/{source}` | 否 | path | `String` | - | 三方授权地址，放在 `msg` 字段（沿用 3.X 约定，前台读取后跳转）；4.X 原生为 `/auth/binding/{source}`，此处沿用 3.X 路径 |
 | 26 | POST | `/system/social/blog/callback` | 否 | body: source,code,state | `BlogLoginUser` | userId,username,nickname,avatar,email | 兼容 3.X 前台的尾斜杠写法 `.../callback/`；社交记录已绑定用户时回查真实 userId（3.X 一直为 null） |
 | 27 | PUT | `/system/user/info` | 否 | body: userId,nickname,intro,webSite | `void` | - | 只更新昵称：6.1.0 基线 `sys_user` 无 `intro`/`web_site` 列，与评论 `web_site` 的处理一致 |
 
