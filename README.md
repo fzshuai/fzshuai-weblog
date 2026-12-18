@@ -117,17 +117,17 @@ fzshuai-weblog
 
 ## 演示图例
 
-| <img src="images/home.png" style="zoom: 33%;" /> | <img src="images/article.png" style="zoom: 33%;" /> |
+| <img src="images/home.png" style="zoom: 33%;" /> | <img src="images/home1.png" style="zoom: 33%;" />  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 首页 | 文章详情 |
-| <img src="images/album.png" style="zoom: 33%;" /> | <img src="images/talks.png" style="zoom: 33%;" /> |
-| 相册 | 说说 |
-| <img src="images/links.png" style="zoom: 33%;" /> | <img src="images/message.png" style="zoom: 33%;" /> |
-| 友链 | 留言 |
-| <img src="images/about.png" style="zoom: 33%;" /> | <img src="images/archive.png" style="zoom: 33%;" /> |
-| 关于 | 归档 |
-| <img src="images/mobile.png" width="200" /> |                                                              |
-| 移动端首页 |                                                              |
+| 首页 | 博客列表|
+| <img src="images/album.png" style="zoom: 33%;" /> | <img src="images/article.png" style="zoom: 33%;" /> |
+| 相册 | 文章详情 |
+| <img src="images/links.png" style="zoom: 33%;" /> | <img src="images/talks.png" style="zoom: 33%;" /> |
+| 友链 | 说说 |
+| <img src="images/about.png" style="zoom: 33%;" /> | <img src="images/message.png" style="zoom: 33%;" /> |
+| 关于 | 留言  |
+| <img src="images/mobile.png" width="200" /> | <img src="images/archive.png" style="zoom: 33%;" /> |
+| 移动端首页 | 归档                                                             |
 
 ## 特别鸣谢
 
