@@ -8,14 +8,14 @@
 
 > Fzshuai-Weblog 是一个基于 RuoYi-Vue-Plus 框架开发的博客系统，主要实现博客的编写、发布、展示、修改、删除、搜索、分类、归档。前台展示博客等，后台管理系统维护数据，支持权限配置，数据权限，文件存储
 
-> 4.X 分支以 RuoYi-Vue-Plus 6.1.0（Spring Boot 4.x / JDK 21）为新底座重建：包名统一为 `top.fzshuai`，模块坐标统一为 `fzshuai-*`；前台 UI（Vue 2，3.X 分支）通过 API 契约保持兼容，后台管理 UI 基于 plus-ui 6.X（Vue 3 + TypeScript + Element Plus）重写
+> 4.X 分支以 RuoYi-Vue-Plus 6.1.0（Spring Boot 4.x / JDK 21）为新底座重建：包名统一为 `top.fzshuai`，模块坐标统一为 `fzshuai-*`；前台 UI 已升级至 4.X（Vue 3 + Vite + Vuetify 3），后台管理 UI 基于 plus-ui 6.X（Vue 3 + TypeScript + Element Plus）重写
 
-> 涉及技术：Spring Boot、MyBatis-Plus、Sa-Token、Redis、MySQL、SnailJob、Warm-Flow、S3/MinIO（AWS SDK v2）、Elasticsearch（可选）、Vue 3、Element Plus、Vue 2、Element UI、Nginx、Docker 等
+> 涉及技术：Spring Boot、MyBatis-Plus、Sa-Token、Redis、MySQL、SnailJob、Warm-Flow、S3/MinIO（AWS SDK v2）、Elasticsearch（可选）、Vue 3、Vite、Vuetify 3、Element Plus、Nginx、Docker 等
 
 > 项目遵循开源协议，项目代码开源免费、可商用，在项目中保留开源协议文件即可
 > 项目处于开发阶段，仅推荐用于学习、毕业设计等个人使用
 
-> 前台 UI 工程: [fzshuai-weblog-ui](https://gitee.com/fu-zhanshuai/fzshuai-weblog-ui)（3.X 分支，对接 4.X 后端无需改动）
+> 前台 UI 工程: [fzshuai-weblog-ui](https://gitee.com/fu-zhanshuai/fzshuai-weblog-ui)（4.X 分支）
 
 > 后台管理系统 UI 工程: [fzshuai-admin-ui](https://gitee.com/fu-zhanshuai/fzshuai-admin-ui)（4.X 分支）
 
@@ -90,8 +90,8 @@ fzshuai-weblog
 
 2. 修改 `fzshuai-admin/src/main/resources/application-dev.yml` 中的 MySQL、Redis 连接信息
 3. 启动后端：`mvn -pl fzshuai-admin -am spring-boot:run`，访问 `http://localhost:8080`，默认账号 `admin / admin123`
-4. 启动后台 UI：`fzshuai-admin-ui` 4.X 分支执行 `npm install && npm run dev`；前台 UI 使用 `fzshuai-weblog-ui` 3.X 分支，无需改动
-5. 生产部署：后台 UI 执行 `npm run build:prod`，`dist` 交由 Nginx 托管，`/prod-api/` 反向代理到后端 8080（配置参考 `script/docker/nginx/conf/nginx.conf`）
+4. 启动前台 UI：`fzshuai-weblog-ui` 4.X 分支执行 `npm install && npm run dev`；启动后台 UI：`fzshuai-admin-ui` 4.X 分支执行 `npm install && npm run dev`
+5. 生产部署：前后台 UI 均执行 `npm run build`，`dist` 交由 Nginx 托管，`/prod-api/` 反向代理到后端 8080（配置参考 `script/docker/nginx/conf/nginx.conf`）
 6. 文件上传：`sys_oss_config` 默认指向 MinIO（`127.0.0.1:9000`），部署时改为实际的 S3/MinIO 配置
 
 ## 4.X 升级说明
@@ -99,7 +99,8 @@ fzshuai-weblog
 - 基线：RuoYi-Vue-Plus 6.1.0（Spring Boot 4.1、JDK 21、Sa-Token、MyBatis-Plus、SnailJob、Warm-Flow）
 - 品牌：启动类 `FzshuaiWeblogApplication`，包名 `top.fzshuai`，坐标 `fzshuai-*`，站点 / 登录页品牌为 Fzshuai-Weblog
 - 博客模块：14 张表、12 个 Controller 从 3.X 移植，菜单与按钮权限见 `script/sql/fzshuai_blog_menu.sql`，新增隐藏菜单「发布文章」（`/blog/publish`）
-- 后台 UI：基于 plus-ui 6.X 重写 12 个博客页面（`src/views/blog`），文章编辑器使用 md-editor-v3
+- 前台 UI：由 Vue 2 + Vuetify 2 迁移到 Vue 3 + Vite + Vuetify 3，首页默认幕布与前台接口契约保持 3.X 使用习惯
+- 后台 UI：基于 plus-ui 6.X 重写 12 个博客页面（src/views/blog），文章编辑器使用 md-editor-v3
 - 3.X 数据升级注意：`blog_message.is_review` 的 `Y/N` 需归一化为 `1/0`（与 4.X 审核状态一致）；网站配置头像 / 收款码可沿用 URL 值，重新上传后存 OSS ID
 - 升级计划与执行记录：`docs/superpowers/plans/2026-12-11-fzshuai-weblog-4x-upgrade.md`
 
@@ -130,12 +131,19 @@ fzshuai-weblog
 
 ## 演示图例
 
-（截图来自 3.X 版本，4.X 后台 UI 以 Vue 3 + Element Plus 重绘，图例后续更新）
+（4.X 前台运行截图，图片位于 `images/` 目录）
 
-| <img src="https://oss.fzshuai.top/blog/2024/04/24/63b8a2e264f2484ca476f870856774d6.png" style="zoom: 25%;" /> | <img src="https://oss.fzshuai.top/blog/2024/04/24/339e226ccf784143b15dc6f219953c35.png" style="zoom: 25%;" /> |
+| <img src="images/home.png" style="zoom: 33%;" /> | <img src="images/article.png" style="zoom: 33%;" /> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <img src="https://oss.fzshuai.top/blog/2024/04/26/3e2352f9b0534c4b80339acef19508de.png" style="zoom: 25%;" /> | <img src="https://oss.fzshuai.top/blog/2024/04/26/7bddb1e603fd410583e291ef7ce3403b.png" style="zoom: 25%;" /> |
-| <img src="https://oss.fzshuai.top/blog/2024/04/24/b51c4141a8ce41ceb88c05ef331fd1b4.png" style="zoom: 25%;" /> |                                                              |
+| 首页 | 文章详情 |
+| <img src="images/album.png" style="zoom: 33%;" /> | <img src="images/talks.png" style="zoom: 33%;" /> |
+| 相册 | 说说 |
+| <img src="images/links.png" style="zoom: 33%;" /> | <img src="images/message.png" style="zoom: 33%;" /> |
+| 友链 | 留言 |
+| <img src="images/about.png" style="zoom: 33%;" /> |                                                              |
+| 关于 |                                                              |
+| <img src="images/dark.png" style="zoom: 33%;" /> | <img src="images/mobile.png" width="200" /> |
+| 深色模式（归档） | 移动端首页 |
 
 ## 特别鸣谢
 
