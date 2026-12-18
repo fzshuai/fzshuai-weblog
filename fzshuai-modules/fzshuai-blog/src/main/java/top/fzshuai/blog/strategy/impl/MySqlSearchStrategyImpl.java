@@ -22,7 +22,6 @@ import static top.fzshuai.blog.constant.BlogConstant.*;
  *
  * @author fzshuai
  * @since 2022/5/5
- * @since 1.0
  */
 @RequiredArgsConstructor
 @Service("mySQLSearchStrategy")

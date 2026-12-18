@@ -9,9 +9,8 @@ import java.io.Serializable;
 import java.util.List;
 
 /**
- * @author ftz-lover
- * @version 1.0
- * @date 2023/1/12 15:45
+ * @author fzshuai
+ * @since 2023/1/12
  */
 @Data
 @Builder

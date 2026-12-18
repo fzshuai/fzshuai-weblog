@@ -15,7 +15,6 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * @author fzshuai
  * @since 2023/9/3
- * @since 1.0
  */
 public class SearchStrategyConfig {
 

@@ -9,7 +9,6 @@ import org.springframework.web.socket.server.standard.ServerEndpointExporter;
  *
  * @author fzshuai
  * @since 2022/4/4
- * @since 1.0
  */
 @Configuration
 public class WebSocketConfig {

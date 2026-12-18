@@ -5,7 +5,6 @@ import jakarta.websocket.Session;
 /**
  * @author fzshuai
  * @since 2022/5/4
- * @since 1.0
  */
 public class WebSocketClient {
 

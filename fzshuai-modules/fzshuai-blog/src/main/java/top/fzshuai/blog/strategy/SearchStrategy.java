@@ -8,7 +8,6 @@ import java.util.List;
  *
  * @author fzshuai
  * @since 2022/5/5
- * @since 1.0
  */
 public interface SearchStrategy {
 
