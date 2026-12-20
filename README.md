@@ -117,18 +117,29 @@ fzshuai-weblog
 
 ## 演示图例
 
-| <img src="images/home.png" style="zoom: 33%;" /> | <img src="images/article.png" style="zoom: 33%;" /> |
+### 前台页面
+
+| <img src="images/home.png" style="zoom: 33%;" /> | <img src="images/home1.png" style="zoom: 33%;" />  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 首页 | 文章详情 |
-| <img src="images/album.png" style="zoom: 33%;" /> | <img src="images/talks.png" style="zoom: 33%;" /> |
-| 相册 | 说说 |
-| <img src="images/links.png" style="zoom: 33%;" /> | <img src="images/message.png" style="zoom: 33%;" /> |
-| 友链 | 留言 |
-| <img src="images/about.png" style="zoom: 33%;" /> | <img src="images/archive.png" style="zoom: 33%;" /> |
+| 首页 | 博客列表|
+| <img src="images/album.png" style="zoom: 33%;" /> | <img src="images/article.png" style="zoom: 33%;" /> |
+| 相册 | 文章详情 |
+| <img src="images/links.png" style="zoom: 33%;" /> | <img src="images/talks.png" style="zoom: 33%;" /> |
+| 友链 | 说说 |
+| <img src="images/about.png" style="zoom: 33%;" /> | <img src="images/message.png" style="zoom: 33%;" /> |
+| 关于 | 留言  |
+| <img src="images/archive.png" style="zoom: 33%;" /> |  |
+| 归档 |  |
+
+### 后台管理
+
+| <img src="images/admin-article.png" style="zoom: 33%;" /> | <img src="images/admin-article-edit.png" style="zoom: 33%;" /> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 关于 | 归档 |
-| <img src="images/mobile.png" width="200" /> |                                                              |
-| 移动端首页 |                                                              |
+| 文章管理 | 发布文章 |
+| <img src="images/admin-comment.png" style="zoom: 33%;" /> | <img src="images/admin-category.png" style="zoom: 33%;" /> |
+| 评论管理 | 分类管理 |
+| <img src="images/admin-album.png" style="zoom: 33%;" /> | <img src="images/admin-website.png" style="zoom: 33%;" /> |
+| 相册管理 | 网站配置 |
 
 ## 特别鸣谢
 
