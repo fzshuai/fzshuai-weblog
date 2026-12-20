@@ -9,6 +9,7 @@
         <result property="userId" column="user_id"/>
         <result property="categoryId" column="category_id"/>
         <result property="articleCover" column="article_cover"/>
+        <result property="isCustomCover" column="is_custom_cover"/>
         <result property="articleTitle" column="article_title"/>
         <result property="articleContent" column="article_content"/>
         <result property="type" column="type"/>
@@ -23,6 +24,7 @@
     <resultMap id="articleHomeResultMap" type="top.fzshuai.blog.domain.dto.ArticleHomeDto">
         <id property="articleId" column="article_id"/>
         <result property="articleCover" column="article_cover"/>
+        <result property="isCustomCover" column="is_custom_cover"/>
         <result property="articleTitle" column="article_title"/>
         <result property="articleContent" column="article_content"/>
         <result property="createTime" column="create_time"/>
@@ -39,6 +41,7 @@
     <resultMap id="articlePreviewResultMap" type="top.fzshuai.blog.domain.dto.ArticlePreviewDto">
         <id property="articleId" column="article_id"/>
         <result property="articleCover" column="article_cover"/>
+        <result property="isCustomCover" column="is_custom_cover"/>
         <result property="articleTitle" column="article_title"/>
         <result property="createTime" column="create_time"/>
         <result property="categoryId" column="category_id"/>
@@ -52,6 +55,7 @@
     <resultMap id="articleResultMap" type="top.fzshuai.blog.domain.dto.ArticleDetailDto">
         <id property="articleId" column="article_id"/>
         <result property="articleCover" column="article_cover"/>
+        <result property="isCustomCover" column="is_custom_cover"/>
         <result property="articleTitle" column="article_title"/>
         <result property="articleContent" column="article_content"/>
         <result property="type" column="type"/>
@@ -85,6 +89,7 @@
     <select id="selectArticleHomeList" resultMap="articleHomeResultMap">
         SELECT a.article_id,
                a.article_cover,
+               a.is_custom_cover,
                article_title,
                SUBSTR(article_content, 1, 500) AS article_content,
                a.create_time,
@@ -96,6 +101,7 @@
                t.tag_name
         FROM (SELECT article_id,
                      article_cover,
+                     is_custom_cover,
                      article_title,
                      article_content,
                      type,
@@ -117,6 +123,7 @@
         SELECT
         a.article_id,
         article_cover,
+        a.is_custom_cover,
         article_title,
         a.create_time,
         a.category_id,
@@ -128,6 +135,7 @@
         SELECT
         article_id,
         article_cover,
+        is_custom_cover,
         article_title,
         article_content,
         create_time,
@@ -159,6 +167,7 @@
     <select id="selectArticleDetailById" resultMap="articleResultMap">
         SELECT a.article_id,
                article_cover,
+               a.is_custom_cover,
                article_title,
                article_content,
                a.type,
@@ -270,6 +279,7 @@
         SELECT a.article_id,
                article_title,
                article_cover,
+               a.is_custom_cover,
                create_time
         FROM (SELECT DISTINCT article_id
               FROM (SELECT tag_id FROM blog_article_tag WHERE article_id = #{articleId}) t

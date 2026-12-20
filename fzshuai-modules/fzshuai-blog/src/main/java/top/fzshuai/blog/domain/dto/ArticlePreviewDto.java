@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import top.fzshuai.blog.constant.BlogConstant;
 import top.fzshuai.common.translation.annotation.Translation;
 import top.fzshuai.common.translation.constant.TransConstant;
 
@@ -33,9 +34,14 @@ public class ArticlePreviewDto {
     private String articleCover;
 
     /**
+     * 是否自定义封面 0否 1是（为 1 时 articleCover 为 OSS ID，需要翻译为 URL；为 0 时前端使用默认封面）
+     */
+    private Integer isCustomCover;
+
+    /**
      * 文章缩略图url
      */
-    @Translation(type = TransConstant.OSS_ID_TO_URL, mapper = "articleCover")
+    @Translation(type = TransConstant.OSS_ID_TO_URL, mapper = "articleCover", condition = BlogConstant.CUSTOM_COVER_CONDITION)
     private String articleCoverUrl;
 
     /**

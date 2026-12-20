@@ -41,6 +41,11 @@ public class Article extends BaseEntity {
     private String articleCover;
 
     /**
+     * 是否自定义封面 0否 1是（为 1 时 articleCover 为 OSS ID，需要翻译为 URL；为 0 时前端使用默认封面）
+     */
+    private Integer isCustomCover;
+
+    /**
      * 标题
      */
     private String articleTitle;

@@ -7,19 +7,19 @@
 - 代理层去掉 `/api` 前缀，下表“路径”即后端映射。
 - 响应统一 `R<T>`：`{code, msg, data}`，成功 `code=200`。
 - 日期 `yyyy-MM-dd HH:mm:ss`；Long 超过 JS 安全整数时序列化为字符串。
-- 分页 VO：`PageResultVo{recordList, count}`、`ArticlePreviewListVo{articlePreviewDtoList, name}`、`FrontPhotoDto{photoAlbumCover, photoAlbumName, photoList}`。
+- 分页 VO：`PageResultVo{recordList, count}`、`ArticlePreviewListVo{articlePreviewDtoList, name}`、`FrontPhotoDto{photoAlbumCover, isCustomCover, photoAlbumCoverUrl, photoAlbumName, photoList}`。
 
 ## 1. 冻结接口（3.X / 4.X 均有，路径方法不变）
 
 | # | 方法 | 路径 | 鉴权 | 入参 | 响应 data | data 字段 | 前台调用处 |
 |---|---|---|---|---|---|---|---|
-| 1 | GET | `/blog/blogInfo` | 否 | - | `BlogHomeInfoVo` | articleCount,categoryCount,tagCount,viewsCount,websiteConfig,blogPageList[].pageLabel,blogPageList[].pageCoverUrl | App.vue:66 |
+| 1 | GET | `/blog/blogInfo` | 否 | - | `BlogHomeInfoVo` | articleCount,categoryCount,tagCount,viewsCount,websiteConfig,blogPageList[].pageLabel,blogPageList[].pageCoverUrl,blogPageList[].isCustomCover | App.vue:66 |
 | 2 | GET | `/blog/blogInfo/about` | 否 | - | `String` | - | About.vue:44 |
 | 3 | POST | `/blog/blogInfo/report` | 否 | - | `void` | - | App.vue:49 |
-| 4 | GET | `/blog/article/articles` | 否 | - | `List<ArticleHomeVo>` | articleId,articleTitle,articleContent,articleCoverUrl,createTime,isTop,categoryId,categoryName,tagDtoList | Home.vue:307 |
+| 4 | GET | `/blog/article/articles` | 否 | - | `List<ArticleHomeVo>` | articleId,articleTitle,articleContent,articleCoverUrl,isCustomCover,createTime,isTop,categoryId,categoryName,tagDtoList | Home.vue:307 |
 | 5 | GET | `/blog/article/articles/archives` | 否 | - | `PageResultVo<ArchiveVo>` | recordList[].articleId,recordList[].articleTitle,recordList[].createTime,count | Archive.vue:55 |
-| 6 | GET | `/blog/article/articles/{articleId}` | 否 | path | `ArticleDetailVo` | articleId,articleTitle,articleContent,articleCoverUrl,likeCount,viewsCount,createTime,updateTime,categoryId,categoryName,tagDtoList,lastArticle,nextArticle,recommendArticleList,newestArticleList | Article.vue:310 |
-| 7 | GET | `/blog/article/articles/condition` | 否 | query: ConditionVo | `ArticlePreviewListVo` | articlePreviewDtoList[].articleId,articlePreviewDtoList[].articleTitle,articlePreviewDtoList[].articleCoverUrl,articlePreviewDtoList[].createTime,articlePreviewDtoList[].categoryName,name | ArticleList.vue:95 |
+| 6 | GET | `/blog/article/articles/{articleId}` | 否 | path | `ArticleDetailVo` | articleId,articleTitle,articleContent,articleCoverUrl,isCustomCover,likeCount,viewsCount,createTime,updateTime,categoryId,categoryName,tagDtoList,lastArticle,nextArticle,recommendArticleList,newestArticleList | Article.vue:310 |
+| 7 | GET | `/blog/article/articles/condition` | 否 | query: ConditionVo | `ArticlePreviewListVo` | articlePreviewDtoList[].articleId,articlePreviewDtoList[].articleTitle,articlePreviewDtoList[].articleCoverUrl,articlePreviewDtoList[].isCustomCover,articlePreviewDtoList[].createTime,articlePreviewDtoList[].categoryName,name | ArticleList.vue:95 |
 | 8 | GET | `/blog/article/articles/search` | 否 | query: keywords | `List<ArticleSearchVo>` | articleId,articleTitle,articleContent | SearchModel.vue:79 |
 | 9 | POST | `/blog/article/articles/{articleId}/like` | 否 | path | `void` | - | Article.vue:375 |
 | 10 | GET | `/blog/category/categories` | 否 | - | `PageResultVo<CategoryDto>` | recordList[].categoryId,recordList[].categoryName,recordList[].articleCount,count | Category.vue:39 |
@@ -51,8 +51,8 @@
 | # | 方法 | 路径 | 鉴权 | 入参 | 响应 data | data 字段 | 等价于 |
 |---|---|---|---|---|---|---|---|
 | 28 | GET | `/articles/archives` | 否 | - | `PageResultVo<ArchiveVo>` | recordList[].articleId,recordList[].articleTitle,recordList[].createTime,count | `/blog/article/articles/archives`（Archive.vue:78 的分页 watch） |
-| 29 | GET | `/blog/photos/albums` | 否 | - | `List<AlbumVo>` | albumId,albumName,albumDesc,albumCover,photoCount,status | `/blog/album/photos/albums`（Album.vue:36） |
-| 30 | GET | `/blog/albums/{albumId}/photos` | 否 | path, query: current,size | `FrontPhotoDto` | photoAlbumCover,photoAlbumName,photoList | `/blog/photo/albums/{albumId}/photos`（Photo.vue:47） |
+| 29 | GET | `/blog/photos/albums` | 否 | - | `List<AlbumVo>` | albumId,albumName,albumDesc,albumCover,isCustomCover,albumCoverUrl,photoCount,status | `/blog/album/photos/albums`（Album.vue:36） |
+| 30 | GET | `/blog/albums/{albumId}/photos` | 否 | path, query: current,size | `FrontPhotoDto` | photoAlbumCover,isCustomCover,photoAlbumCoverUrl,photoAlbumName,photoList | `/blog/photo/albums/{albumId}/photos`（Photo.vue:47） |
 | 31 | GET | `/blog/article/comments/{commentId}/replies` | 否 | path | `List<ReplyDto>` | commentId,parentId,userId,nickname,avatar,webSite,replyUserId,replyNickname,replyWebSite,commentContent,likeCount,createTime | `/blog/comment/comments/{commentId}/replies`（Comment.vue:249） |
 | 32 | GET | `/blog/comments/{commentId}/replies` | 否 | path | `List<ReplyDto>` | commentId,parentId,userId,nickname,avatar,webSite,replyUserId,replyNickname,replyWebSite,commentContent,likeCount,createTime | 同上（Comment.vue:264） |
 

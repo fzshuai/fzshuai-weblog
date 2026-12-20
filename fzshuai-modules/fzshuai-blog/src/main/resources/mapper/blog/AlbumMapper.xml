@@ -9,6 +9,7 @@
         <result property="albumName" column="album_name"/>
         <result property="albumDesc" column="album_desc"/>
         <result property="albumCover" column="album_cover"/>
+        <result property="isCustomCover" column="is_custom_cover"/>
         <result property="isDelete" column="is_delete"/>
         <result property="status" column="status"/>
         <result property="createTime" column="create_time"/>

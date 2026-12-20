@@ -63,6 +63,11 @@ public class ArticleBo implements Serializable {
     private String articleCover;
 
     /**
+     * 是否自定义封面 0否 1是（为 1 时 articleCover 为 OSS ID，需要翻译为 URL；为 0 时前端使用默认封面）
+     */
+    private Integer isCustomCover;
+
+    /**
      * 标题
      */
     // @NotBlank(message = "标题不能为空", groups = {AddGroup.class, EditGroup.class})

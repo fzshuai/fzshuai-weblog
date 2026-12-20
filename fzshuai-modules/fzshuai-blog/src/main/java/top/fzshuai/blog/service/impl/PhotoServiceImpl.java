@@ -56,6 +56,7 @@ public class PhotoServiceImpl implements IPhotoService {
         List<String> photolist = baseMapper.selectPhotoUrlListByAlbumId(albumId, BlogPageUtils.getLimitCurrent(), BlogPageUtils.getSize());
         FrontPhotoDto frontPhotoDto = FrontPhotoDto.builder()
             .photoAlbumCover(album.getAlbumCover())
+            .isCustomCover(album.getIsCustomCover())
             .photoAlbumName(album.getAlbumName())
             .photoList(photolist)
             .build();

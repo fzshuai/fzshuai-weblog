@@ -32,6 +32,11 @@ public class ArticleDetailDto {
     private String articleCover;
 
     /**
+     * 是否自定义封面 0否 1是（透传给 ArticleDetailVo 作为翻译条件）
+     */
+    private Integer isCustomCover;
+
+    /**
      * 标题
      */
     private String articleTitle;

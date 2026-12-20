@@ -6,6 +6,7 @@ import java.lang.annotation.*;
  * 通用翻译注解
  *
  * @author Lion Li
+ * @author fzshuai
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.FIELD, ElementType.METHOD})
@@ -28,5 +29,12 @@ public @interface Translation {
      * 其他条件 例如: 字典type(sys_user_gender)
      */
     String other() default "";
+
+    /**
+     * 翻译条件 (SpEL 表达式，以当前字段所属对象为根对象求值，为 true 时才执行翻译)
+     * <p>
+     * 例如: {@code isCustomCover == 1} 表示只有自定义上传的封面才需要把 OSS ID 翻译为 URL
+     */
+    String condition() default "";
 
 }

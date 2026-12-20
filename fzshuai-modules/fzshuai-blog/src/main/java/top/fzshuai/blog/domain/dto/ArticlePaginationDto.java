@@ -1,6 +1,7 @@
 package top.fzshuai.blog.domain.dto;
 
 import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.constant.BlogConstant;
 import top.fzshuai.blog.domain.Article;
 
 import lombok.AllArgsConstructor;
@@ -34,9 +35,14 @@ public class ArticlePaginationDto {
     private String articleCover;
 
     /**
+     * 是否自定义封面 0否 1是（为 1 时 articleCover 为 OSS ID，需要翻译为 URL；为 0 时前端使用默认封面）
+     */
+    private Integer isCustomCover;
+
+    /**
      * 文章缩略图url
      */
-    @Translation(type = TransConstant.OSS_ID_TO_URL, mapper = "articleCover")
+    @Translation(type = TransConstant.OSS_ID_TO_URL, mapper = "articleCover", condition = BlogConstant.CUSTOM_COVER_CONDITION)
     private String articleCoverUrl;
 
     /**

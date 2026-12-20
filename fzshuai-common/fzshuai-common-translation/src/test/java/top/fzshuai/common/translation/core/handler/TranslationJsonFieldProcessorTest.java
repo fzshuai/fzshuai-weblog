@@ -98,6 +98,77 @@ class TranslationJsonFieldProcessorTest {
     }
 
     /**
+     * 验证 Translation.condition 对所属对象求值为 true 时正常翻译。
+     */
+    @Test
+    @DisplayName("condition 为 true 时执行翻译")
+    void shouldTranslateWhenConditionIsTrue() {
+        RecordingTranslation translation = new RecordingTranslation();
+        TranslationJsonFieldProcessor processor = new TranslationJsonFieldProcessor(List.of(translation));
+        JsonEnhancementContext context = new JsonEnhancementContext(null);
+        CoverOwner owner = new CoverOwner(123L, 1);
+        JsonFieldContext fieldContext = fieldContext(owner, "articleCoverUrl", null, "test", "articleCover", "dict",
+            "isCustomCover == 1");
+
+        processor.collect(fieldContext, context);
+        processor.prepare(context);
+
+        assertEquals(Set.of(123L), translation.lastBatchKeys);
+        assertEquals("dict-batch-123", processor.process(fieldContext, null, context));
+    }
+
+    /**
+     * 验证 Translation.condition 为 false 时既不收集也不翻译，直接保留原值。
+     */
+    @Test
+    @DisplayName("condition 为 false 时跳过翻译并保留原值")
+    void shouldSkipTranslationWhenConditionIsFalse() {
+        RecordingTranslation translation = new RecordingTranslation();
+        TranslationJsonFieldProcessor processor = new TranslationJsonFieldProcessor(List.of(translation));
+        JsonEnhancementContext context = new JsonEnhancementContext(null);
+        CoverOwner owner = new CoverOwner(123L, 0);
+        JsonFieldContext fieldContext = fieldContext(owner, "articleCoverUrl", "original", "test", "articleCover", "dict",
+            "isCustomCover == 1");
+
+        processor.collect(fieldContext, context);
+        processor.prepare(context);
+
+        assertEquals(0, translation.batchCalls);
+        assertEquals("original", processor.process(fieldContext, "original", context));
+        assertEquals(0, translation.singleCalls);
+    }
+
+    /**
+     * 验证条件引用的属性为 null 时（例如查询未 select 该列）视为不满足，不会抛出异常。
+     */
+    @Test
+    @DisplayName("condition 引用属性为 null 时跳过翻译")
+    void shouldSkipTranslationWhenConditionPropertyIsNull() {
+        RecordingTranslation translation = new RecordingTranslation();
+        TranslationJsonFieldProcessor processor = new TranslationJsonFieldProcessor(List.of(translation));
+        CoverOwner owner = new CoverOwner(123L, null);
+        JsonFieldContext fieldContext = fieldContext(owner, "articleCoverUrl", "original", "test", "articleCover", "dict",
+            "isCustomCover == 1");
+
+        assertEquals("original", processor.process(fieldContext, "original", new JsonEnhancementContext(null)));
+        assertEquals(0, translation.singleCalls);
+    }
+
+    /**
+     * 验证条件表达式非法时不会中断响应，而是跳过翻译并保留原值。
+     */
+    @Test
+    @DisplayName("condition 表达式非法时跳过翻译并保留原值")
+    void shouldKeepOriginalValueWhenConditionExpressionIsInvalid() {
+        RecordingTranslation translation = new RecordingTranslation();
+        TranslationJsonFieldProcessor processor = new TranslationJsonFieldProcessor(List.of(translation));
+        JsonFieldContext fieldContext = fieldContext(4L, "test", "", "dict", "isCustomCover ==@ ");
+
+        assertEquals("original", processor.process(fieldContext, "original", new JsonEnhancementContext(null)));
+        assertEquals(0, translation.singleCalls);
+    }
+
+    /**
      * 创建直接使用字段值的翻译字段上下文。
      *
      * @param value  字段值
@@ -107,11 +178,25 @@ class TranslationJsonFieldProcessorTest {
      * @return 翻译字段上下文
      */
     private static JsonFieldContext fieldContext(Object value, String type, String mapper, String other) {
-        return fieldContext(new Object(), "value", value, type, mapper, other);
+        return fieldContext(new Object(), "value", value, type, mapper, other, "");
     }
 
     /**
-     * 创建可指定所属对象和属性的翻译字段上下文。
+     * 创建直接使用字段值的翻译字段上下文（带翻译条件）。
+     *
+     * @param value     字段值
+     * @param type      翻译类型
+     * @param mapper    映射属性
+     * @param other     额外参数
+     * @param condition 翻译条件
+     * @return 翻译字段上下文
+     */
+    private static JsonFieldContext fieldContext(Object value, String type, String mapper, String other, String condition) {
+        return fieldContext(new Object(), "value", value, type, mapper, other, condition);
+    }
+
+    /**
+     * 创建可指定所属对象和属性的翻译字段上下文（无条件）。
      *
      * @param owner        字段所属对象
      * @param propertyName 字段名
@@ -123,10 +208,28 @@ class TranslationJsonFieldProcessorTest {
      */
     private static JsonFieldContext fieldContext(Object owner, String propertyName, Object value, String type,
                                                  String mapper, String other) {
+        return fieldContext(owner, propertyName, value, type, mapper, other, "");
+    }
+
+    /**
+     * 创建可指定所属对象和属性的翻译字段上下文。
+     *
+     * @param owner        字段所属对象
+     * @param propertyName 字段名
+     * @param value        字段原始值
+     * @param type         翻译类型
+     * @param mapper       映射属性
+     * @param other        额外参数
+     * @param condition    翻译条件
+     * @return 翻译字段上下文
+     */
+    private static JsonFieldContext fieldContext(Object owner, String propertyName, Object value, String type,
+                                                 String mapper, String other, String condition) {
         Translation annotation = mock(Translation.class);
         when(annotation.type()).thenReturn(type);
         when(annotation.mapper()).thenReturn(mapper);
         when(annotation.other()).thenReturn(other);
+        when(annotation.condition()).thenReturn(condition);
         JsonFieldContext fieldContext = mock(JsonFieldContext.class);
         when(fieldContext.getAnnotation(Translation.class)).thenReturn(annotation);
         when(fieldContext.owner()).thenReturn(owner);
@@ -200,6 +303,36 @@ class TranslationJsonFieldProcessorTest {
          */
         public Long getSourceId() {
             return sourceId;
+        }
+
+    }
+
+    /**
+     * 模拟文章封面对象：articleCover 为翻译源，isCustomCover 为翻译条件属性。
+     */
+    private static class CoverOwner {
+
+        private final Long articleCover;
+
+        private final Integer isCustomCover;
+
+        /**
+         * 创建带封面源值与自定义封面标记的测试对象。
+         *
+         * @param articleCover  封面 OSS ID
+         * @param isCustomCover 是否自定义封面 0否 1是
+         */
+        private CoverOwner(Long articleCover, Integer isCustomCover) {
+            this.articleCover = articleCover;
+            this.isCustomCover = isCustomCover;
+        }
+
+        public Long getArticleCover() {
+            return articleCover;
+        }
+
+        public Integer getIsCustomCover() {
+            return isCustomCover;
         }
 
     }

@@ -11,11 +11,19 @@ import top.fzshuai.common.translation.annotation.Translation;
 import top.fzshuai.common.translation.annotation.TranslationType;
 import top.fzshuai.common.translation.core.TranslationInterface;
 import org.springframework.core.annotation.Order;
+import org.springframework.expression.Expression;
+import org.springframework.expression.ExpressionParser;
+import org.springframework.expression.spel.standard.SpelExpressionParser;
+import org.springframework.expression.spel.support.StandardEvaluationContext;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 翻译响应处理器。
+ *
+ * @author Lion Li
+ * @author fzshuai
  */
 @Slf4j
 @Order(0)
@@ -35,6 +43,16 @@ public class TranslationJsonFieldProcessor implements JsonFieldProcessor {
      * 翻译类型与翻译实现映射。
      */
     private final Map<String, TranslationInterface<?>> translationMap;
+
+    /**
+     * SpEL 表达式解析器（线程安全，可全局复用）。
+     */
+    private static final ExpressionParser SPEL_PARSER = new SpelExpressionParser();
+
+    /**
+     * 翻译条件表达式缓存（按表达式文本缓存已解析的 Expression）。
+     */
+    private final ConcurrentHashMap<String, Expression> conditionCache = new ConcurrentHashMap<>();
 
     /**
      * 构造翻译响应处理器。
@@ -73,6 +91,9 @@ public class TranslationJsonFieldProcessor implements JsonFieldProcessor {
     public void collect(JsonFieldContext fieldContext, JsonEnhancementContext context) {
         Translation translation = fieldContext.getAnnotation(Translation.class);
         if (translation == null) {
+            return;
+        }
+        if (!isConditionMet(fieldContext, translation)) {
             return;
         }
         Object sourceValue = resolveSourceValue(fieldContext, translation);
@@ -125,6 +146,9 @@ public class TranslationJsonFieldProcessor implements JsonFieldProcessor {
         if (translation == null) {
             return value;
         }
+        if (!isConditionMet(fieldContext, translation)) {
+            return value;
+        }
         Object sourceValue = resolveSourceValue(fieldContext, translation);
         if (sourceValue == null) {
             return value;
@@ -157,6 +181,32 @@ public class TranslationJsonFieldProcessor implements JsonFieldProcessor {
      */
     private Map<TranslationBatchKey, Set<Object>> getOrCreateBatches(JsonEnhancementContext context) {
         return context.getOrCreateAttribute(ATTR_BATCHES, LinkedHashMap::new);
+    }
+
+    /**
+     * 判断翻译条件是否满足。
+     * <p>
+     * 未配置 {@link Translation#condition()} 时视为满足；配置后以字段所属对象为 SpEL 根对象求值，
+     * 求值异常时记录日志并视为不满足（跳过翻译，保留原值，避免影响响应序列化）。
+     *
+     * @param fieldContext 字段上下文
+     * @param translation  翻译注解
+     * @return true 需要翻译 false 跳过翻译
+     */
+    private boolean isConditionMet(JsonFieldContext fieldContext, Translation translation) {
+        String condition = translation.condition();
+        if (StringUtils.isBlank(condition)) {
+            return true;
+        }
+        try {
+            Expression expression = conditionCache.computeIfAbsent(condition, SPEL_PARSER::parseExpression);
+            Object owner = fieldContext.owner();
+            Boolean result = expression.getValue(new StandardEvaluationContext(owner), Boolean.class);
+            return Boolean.TRUE.equals(result);
+        } catch (Exception e) {
+            log.error("翻译条件求值异常，condition: {}", condition, e);
+            return false;
+        }
     }
 
     /**

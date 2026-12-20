@@ -46,9 +46,15 @@ public class BlogPageBo implements Serializable {
     private String pageLabel;
 
     /**
-     * 页面封面
+     * 页面封面（未上传自定义封面时为默认图片路径，此时 isCustomCover 应为 0）
      */
     @NotBlank(message = "页面封面不能为空", groups = { AddGroup.class, EditGroup.class })
     private String pageCover;
+
+
+    /**
+     * 是否自定义封面 0否 1是（pageCover 为 OSS ID 时传 1，否则传 0）
+     */
+    private Integer isCustomCover;
 
 }

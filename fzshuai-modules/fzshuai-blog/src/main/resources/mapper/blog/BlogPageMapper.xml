@@ -9,6 +9,7 @@
         <result property="pageName" column="page_name"/>
         <result property="pageLabel" column="page_label"/>
         <result property="pageCover" column="page_cover"/>
+        <result property="isCustomCover" column="is_custom_cover"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
     </resultMap>

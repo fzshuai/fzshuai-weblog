@@ -87,4 +87,7 @@ public interface BlogConstant {
     /** 前台用户默认头像 */
     String DEFAULT_AVATAR = "https://gitee.com/fu-zhanshuai/markdown_image/raw/master/imgs/202308201831628.jpg";
 
+    /** 文章/页面封面翻译条件：仅用户自定义上传（OSS ID）的封面才翻译为 URL，默认封面由前端兜底 */
+    String CUSTOM_COVER_CONDITION = "isCustomCover == 1";
+
 }

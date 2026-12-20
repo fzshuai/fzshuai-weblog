@@ -1,6 +1,7 @@
 package top.fzshuai.blog.domain.vo;
 
 import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.constant.BlogConstant;
 import top.fzshuai.blog.domain.Album;
 
 
@@ -42,10 +43,23 @@ public class AlbumVo implements Serializable {
     private String albumDesc;
 
     /**
-     * 相册封面
+     * 相册封面（相册封面存的是 URL，不走 OSS 翻译；未上传自定义封面时为默认图片路径）
      */
     @ExcelProperty(value = "相册封面")
     private String albumCover;
+
+    /**
+     * 是否自定义封面 0否 1是（为 1 时 albumCover 为用户上传的 URL；为 0 时前台使用默认封面兜底）
+     */
+    @ExcelProperty(value = "是否自定义封面 0否 1是")
+    private Integer isCustomCover;
+
+    /**
+     * 相册封面 URL：仅自定义封面返回 albumCover，非自定义封面返回 null，由前台使用默认封面兜底
+     */
+    public String getAlbumCoverUrl() {
+        return BlogConstant.YES.equals(isCustomCover) ? albumCover : null;
+    }
 
     /**
      * 相册内照片数量

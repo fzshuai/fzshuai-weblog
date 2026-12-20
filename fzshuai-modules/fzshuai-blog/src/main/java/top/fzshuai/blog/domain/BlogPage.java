@@ -36,6 +36,10 @@ public class BlogPage extends BaseEntity {
      * 页面封面
      */
     private String pageCover;
+    /**
+     * 是否自定义封面 0否 1是（为 1 时 pageCover 为 OSS ID，需要翻译为 URL；为 0 时前端使用默认封面）
+     */
+    private Integer isCustomCover;
 
 
     /**

@@ -41,6 +41,11 @@ public class Album extends BaseEntity {
     private String albumCover;
 
     /**
+     * 是否自定义封面 0否 1是
+     */
+    private Integer isCustomCover;
+
+    /**
      * 是否删除
      */
     private Integer isDelete;

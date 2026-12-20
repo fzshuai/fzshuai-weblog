@@ -1,6 +1,7 @@
 package top.fzshuai.blog.domain.vo;
 
 import io.github.linpeilie.annotations.AutoMapper;
+import top.fzshuai.blog.constant.BlogConstant;
 import top.fzshuai.blog.domain.BlogPage;
 
 
@@ -50,9 +51,15 @@ public class BlogPageVo implements Serializable {
     private String pageCover;
 
     /**
+     * 是否自定义封面 0否 1是（为 1 时 pageCover 为 OSS ID，需要翻译为 URL；为 0 时前端使用默认封面）
+     */
+    @ExcelProperty(value = "是否自定义封面 0否 1是")
+    private Integer isCustomCover;
+
+    /**
      * 页面封面Url
      */
-    @Translation(type = TransConstant.OSS_ID_TO_URL, mapper = "pageCover")
+    @Translation(type = TransConstant.OSS_ID_TO_URL, mapper = "pageCover", condition = BlogConstant.CUSTOM_COVER_CONDITION)
     private String pageCoverUrl;
 
 }

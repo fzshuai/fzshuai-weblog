@@ -98,7 +98,8 @@ public class ArticleServiceImpl implements IArticleService {
         CompletableFuture<List<ArticleRecommendDto>> newestArticleList = CompletableFuture
             .supplyAsync(() -> {
                 List<Article> articleList = baseMapper.selectList(new LambdaQueryWrapper<Article>()
-                    .select(Article::getArticleId, Article::getArticleTitle, Article::getArticleCover, Article::getCreateTime)
+                    .select(Article::getArticleId, Article::getArticleTitle, Article::getArticleCover, Article::getIsCustomCover,
+                        Article::getCreateTime)
                     .eq(Article::getIsDelete, FALSE)
                     .eq(Article::getStatus, PUBLIC.getStatus())
                     .orderByDesc(Article::getArticleId)
@@ -114,14 +115,14 @@ public class ArticleServiceImpl implements IArticleService {
         updateArticleViewsCount(articleId);
         // 查询上一篇下一篇文章
         Article lastArticle = baseMapper.selectOne(new LambdaQueryWrapper<Article>()
-            .select(Article::getArticleId, Article::getArticleTitle, Article::getArticleCover)
+            .select(Article::getArticleId, Article::getArticleTitle, Article::getArticleCover, Article::getIsCustomCover)
             .eq(Article::getIsDelete, FALSE)
             .eq(Article::getStatus, PUBLIC.getStatus())
             .lt(Article::getArticleId, articleId)
             .orderByDesc(Article::getArticleId)
             .last("limit 1"));
         Article nextArticle = baseMapper.selectOne(new LambdaQueryWrapper<Article>()
-            .select(Article::getArticleId, Article::getArticleTitle, Article::getArticleCover)
+            .select(Article::getArticleId, Article::getArticleTitle, Article::getArticleCover, Article::getIsCustomCover)
             .eq(Article::getIsDelete, FALSE)
             .eq(Article::getStatus, PUBLIC.getStatus())
             .gt(Article::getArticleId, articleId)

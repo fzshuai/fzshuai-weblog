@@ -22,6 +22,7 @@ CREATE TABLE `blog_album`
     `album_name`  varchar(20)  NOT NULL COMMENT '相册名',
     `album_desc`  varchar(50)  NOT NULL COMMENT '相册描述',
     `album_cover` varchar(255) NOT NULL COMMENT '相册封面',
+    `is_custom_cover` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否自定义封面 0否 1是',
     `is_delete`   tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否删除',
     `status`      tinyint(1) NOT NULL DEFAULT 1 COMMENT '状态值 1公开 2私密',
     `create_dept`      bigint(20)      default null               comment '创建部门',
@@ -43,6 +44,7 @@ CREATE TABLE `blog_article`
     `user_id`         bigint(20) NOT NULL COMMENT '作者id',
     `category_id`     bigint(20) NULL DEFAULT NULL COMMENT '文章分类',
     `article_cover`   varchar(1024) NULL DEFAULT NULL COMMENT '文章缩略图',
+    `is_custom_cover` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否自定义封面 0否 1是（1时 article_cover 为OSS ID）',
     `article_title`   varchar(50) NOT NULL COMMENT '标题',
     `article_content` longtext NOT NULL COMMENT '内容',
     `type`            tinyint(1) NOT NULL DEFAULT 0 COMMENT '文章类型 1原创 2转载 3翻译',
@@ -196,6 +198,7 @@ CREATE TABLE `blog_page`
     `page_name`   varchar(10)  NOT NULL COMMENT '页面名',
     `page_label`  varchar(20) NULL DEFAULT NULL COMMENT '页面标签',
     `page_cover`  varchar(255) NOT NULL COMMENT '页面封面',
+    `is_custom_cover` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否自定义封面 0否 1是（1时 page_cover 为OSS ID）',
     `create_dept`      bigint(20)      default null               comment '创建部门',
     `create_by`        bigint(20)      default null               comment '创建者',
     `create_time`      datetime                                   comment '创建时间',
@@ -301,8 +304,8 @@ CREATE TABLE `blog_website_config`
 -- ----------------------------
 -- 初始化数据：博客自定义页面
 -- ----------------------------
-INSERT INTO `blog_page` (`page_id`, `page_name`, `page_label`, `page_cover`, `create_dept`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`)
-VALUES (1679141068434329601, '首页', 'home', '1679140170198962177', 103, 1, '2023-07-12 22:50:02', 1, '2023-07-12 22:50:02', '0');
+INSERT INTO `blog_page` (`page_id`, `page_name`, `page_label`, `page_cover`, `is_custom_cover`, `create_dept`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`)
+VALUES (1679141068434329601, '首页', 'home', '1679140170198962177', 1, 103, 1, '2023-07-12 22:50:02', 1, '2023-07-12 22:50:02', '0');
 
 -- ----------------------------
 -- 初始化数据：网站配置（config 为 JSON，其中的 OSS id 需按环境替换）
